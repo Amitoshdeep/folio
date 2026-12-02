@@ -64,3 +64,14 @@ export type YoutubeVideo = {
   title: string;
   publishedAt: string;
 };
+
+export type Blog = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  content: string;
+  publishedAt: string;
+  readingTime: number;
+  published: boolean;
+};

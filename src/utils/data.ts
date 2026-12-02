@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
-import type { Experience, Project } from "@/types/global";
+import type { Blog, Experience, Project } from "@/types/global";
 
 export const socials = [
   { 
@@ -52,5 +52,30 @@ export const projects: Project[] = [
     technologies: ["Python", "Typer", "Rich", "psutil"],
     github: "https://github.com/Amitoshdeep/porto",
     featured: true,
+  },
+];
+
+export const blogs: Blog[] = [
+  {
+    id: "1",
+    title: "Building Porto",
+    slug: "building-porto",
+    description:
+      "Building a lightweight CLI utility to manage TCP ports with Python.",
+    content: "",
+    publishedAt: "2026-12-02",
+    readingTime: 5,
+    published: true,
+  },
+  {
+    id: "2",
+    title: "A Little Corner of the Internet",
+    slug: "building-folio",
+    description:
+      "Why I decided to build my own personal website and content management system.",
+    content: "",
+    publishedAt: "2026-12-01",
+    readingTime: 4,
+    published: true,
   },
 ];
