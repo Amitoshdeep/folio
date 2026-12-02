@@ -1,6 +1,7 @@
 import { getGithubContributions, getGithubStats } from "@/lib/github";
 import { getYoutubeStats } from "@/lib/youtube";
 import { socials } from "@/utils/data"
+import Image from "next/image";
 import { FaGithub, FaYoutube } from "react-icons/fa"
 
 async function Introduction() {
@@ -18,6 +19,14 @@ async function Introduction() {
     className="
     flex flex-col gap-7
       ">
+        <Image
+          src="/avatar.webp"
+          alt="Profile avatar"
+          width={128}
+          height={128}
+          priority
+          className="size-32 rounded-full border border-border object-cover"
+        />
 
       <div
       className="
