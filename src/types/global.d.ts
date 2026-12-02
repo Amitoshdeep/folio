@@ -58,3 +58,9 @@ export type Project = {
   website?: string;
   featured: boolean;
 };
+
+export type YoutubeVideo = {
+  id: string;
+  title: string;
+  publishedAt: string;
+};
