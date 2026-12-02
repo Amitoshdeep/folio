@@ -14,3 +14,26 @@ export type GithubContributions = {
   totalContributions: number;
   weeks: ContributionWeek[];
 };
+
+export type ContributionDay = {
+  date: string;
+  contributionCount: number;
+  contributionLevel: ContributionLevel;
+  weekday: number;
+};
+
+export type ContributionWeek = {
+  contributionDays: ContributionDay[];
+};
+
+export type ContributionLevel =
+  | "NONE"
+  | "FIRST_QUARTILE"
+  | "SECOND_QUARTILE"
+  | "THIRD_QUARTILE"
+  | "FOURTH_QUARTILE";
+
+export type GithubContributions = {
+  totalContributions: number;
+  weeks: ContributionWeek[];
+};

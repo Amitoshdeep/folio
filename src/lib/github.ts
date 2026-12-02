@@ -10,7 +10,8 @@ const CONTRIBUTIONS_QUERY = `
             contributionDays {
               date
               contributionCount
-              color
+              contributionLevel
+              weekday
             }
           }
         }
