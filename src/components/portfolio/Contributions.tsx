@@ -2,7 +2,7 @@ import { getGithubContributions } from "@/lib/github";
 import type { ContributionLevel } from "@/types/global";
 
 const contributionColors: Record<ContributionLevel, string> = {
-  NONE: "bg-neutral-100",
+  NONE: "bg-neutral-200/60",
   FIRST_QUARTILE: "bg-neutral-300",
   SECOND_QUARTILE: "bg-neutral-400",
   THIRD_QUARTILE: "bg-neutral-600",
@@ -55,7 +55,7 @@ async function Contributions() {
                     {/* Month label */}
                     <div className="relative h-6">
                       {showMonth && (
-                        <span className="absolute text-[10px] font-mono text-muted/70">
+                        <span className="absolute text-[10px] font-mono text-muted/90">
                           {monthFormatter.format(
                             new Date(firstDay.date)
                           )}
