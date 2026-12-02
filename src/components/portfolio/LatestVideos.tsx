@@ -1,8 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { getLatestVideos } from "@/lib/youtube";
+import { getFeaturedProjects } from "@/queries/Projects";
 
 export default async function LatestVideos() {
   const videos = await getLatestVideos();
+  const projects = await getFeaturedProjects();
 
   if (!videos.length) return null;
 
