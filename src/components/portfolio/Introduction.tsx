@@ -1,9 +1,13 @@
 import { getGithubStats } from "@/lib/github";
+import { getYoutubeStats } from "@/lib/youtube";
 import { socials } from "@/utils/data"
 import { FaGithub, FaYoutube } from "react-icons/fa"
 
 async function Introduction() {
-  const githubStats = await getGithubStats();
+  const [githubStats, youtubeStats] = await Promise.all([
+    getGithubStats(),
+    getYoutubeStats()
+  ]);
 
   return (
     <section
@@ -68,13 +72,15 @@ async function Introduction() {
         <div
         className="flex items-center gap-2">
           <FaYoutube />
-          - subscribers · - videos
+          {youtubeStats.subscribers ?? "-"} subscribers ·{" "}
+          {youtubeStats.videos ?? "-"} videos
         </div>
 
         <div
         className="flex items-center gap-2">
           <FaGithub />
-          {githubStats.followers ?? "-"} followers · {githubStats.repos ?? "-"} repos
+          {githubStats.followers ?? "-"} followers ·{" "} 
+          {githubStats.repos ?? "-"} repos
         </div>
       </div>
     </section>
