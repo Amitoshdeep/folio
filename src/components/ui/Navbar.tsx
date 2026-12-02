@@ -5,12 +5,12 @@ export default function Navbar() {
     <nav className="flex items-center justify-between gap-4 font-mono">
       <Link
         href="/"
-        className="text-foreground"
+        className="text-foreground text-lg"
       >
         amitoshdeep
       </Link>
 
-      <div className="flex items-center gap-4 text-sm text-muted">
+      <div className="flex items-center gap-4 text-muted">
         <Link
           href="/projects"
           className="hover:text-foreground transition-colors"

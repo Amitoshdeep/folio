@@ -1,5 +1,4 @@
 import Contributions from "@/components/portfolio/Contributions"
-import Footer from "@/components/ui/Footer"
 // import Experience from "@/components/portfolio/Experience"
 import Introduction from "@/components/portfolio/Introduction"
 import LatestBlogs from "@/components/portfolio/LatestBlogs"
@@ -22,7 +21,6 @@ function Page() {
       <Projects />
       <LatestVideos />
       <LatestBlogs />
-      <Footer />
     </main>
   )
 }
