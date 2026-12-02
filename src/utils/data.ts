@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 
 export const socials = [
   { 
@@ -16,6 +16,11 @@ export const socials = [
     name: "Instagram",
     href: "https://github.com/Amitoshdeep",
     icon: FaInstagram,
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@luv2lag",
+    icon: FaYoutube,
   },
   { 
     name: "Mail",

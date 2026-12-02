@@ -1,62 +1,83 @@
+import { getGithubStats } from "@/lib/github";
 import { socials } from "@/utils/data"
+import { FaGithub, FaYoutube } from "react-icons/fa"
 
-function Introduction() {
+async function Introduction() {
+  const githubStats = await getGithubStats();
+
   return (
     <section
-      className="
-      flex flex-col gap-10
+    className="
+    flex flex-col gap-10
       ">
 
-        <div
+      <div
+      className="
+      flex flex-col gap-5
+      ">
+        <h1
         className="
-        flex flex-col gap-5
+        font-semibold 
+        text-3xl
         ">
-          <h1
-          className="
-          font-semibold 
-          text-3xl
-          ">
-            Amitoshdeep Singh
-          </h1>
+          Amitoshdeep Singh
+        </h1>
 
-          <p
-          className="
-          text-muted text-xl
-          ">
-            Infrastructure & Application Developer
-          </p>
+        <p
+        className="
+        text-muted text-xl
+        ">
+          Infrastructure & Application Developer
+        </p>
 
-          <p
-          className="
-          text-muted text-xl
-          ">
-            I build developer tools, web applications and explore the infrastructure that powers them.
-          </p>
+        <p
+        className="
+        text-muted text-xl
+        ">
+          I build developer tools, web applications and explore the infrastructure that powers them.
+        </p>
+      </div>
+
+    
+      <div
+      className="
+      flex gap-7.5 items-center
+      ">
+      {
+        socials.map( (social) => (
+          <a
+          key={social.name}
+          href={social.href}
+          target={social.name === "Mail" ? undefined : "_blank"}
+          rel="noopener noreferrer"
+          aria-label={social.name}
+          >
+            <social.icon 
+            size={22}
+            className="text-muted cursor-pointer duration-300 hover:text-foreground"
+            />
+          </a>
+        ) )
+      }
+      </div>
+
+      <div
+      className="
+      flex flex-col gap-3 font-mono text-muted/90
+      ">
+        <div
+        className="flex items-center gap-2">
+          <FaYoutube />
+          - subscribers · - videos
         </div>
 
-      
         <div
-        className="
-        flex gap-7.5
-        ">
-        {
-          socials.map( (social) => (
-            <a
-            key={social.name}
-            href={social.href}
-            target={social.name === "Mail" ? undefined : "_blank"}
-            rel="noopener noreferrer"
-            aria-label={social.name}
-            >
-              <social.icon 
-              size={22}
-              className="text-muted cursor-pointer duration-300 hover:text-foreground"
-              />
-            </a>
-          ) )
-        }
+        className="flex items-center gap-2">
+          <FaGithub />
+          {githubStats.followers ?? "-"} followers · {githubStats.repos ?? "-"} repos
         </div>
-      </section>
+      </div>
+    </section>
   )
 }
 
