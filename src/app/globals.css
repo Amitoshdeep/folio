@@ -25,3 +25,20 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
 }
+
+.activity-scrollbar::-webkit-scrollbar {
+  height: 2px;
+}
+
+.activity-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.activity-scrollbar::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 0;
+}
+
+.activity-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}

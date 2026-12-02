@@ -30,8 +30,8 @@ async function Contributions() {
 
       {contributions ? (
         <>
-          <div className="overflow-x-auto">
-            <div className="flex gap-[3px] min-w-[650px]">
+          <div className="overflow-x-auto activity-scrollbar pb-2">
+            <div className="flex gap-0.75 min-w-162.5">
 
               {contributions.weeks.map((week, index) => {
                 const firstDay = week.contributionDays[0];
@@ -64,7 +64,7 @@ async function Contributions() {
                     </div>
 
                     {/* Contribution squares */}
-                    <div className="grid grid-rows-7 gap-[3px]">
+                    <div className="grid grid-rows-7 gap-0.75">
                       {week.contributionDays.map((day) => (
                         <div
                           key={day.date}
