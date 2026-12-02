@@ -15,7 +15,7 @@ export const socials = [
   },
   { 
     name: "Instagram",
-    href: "https://github.com/Amitoshdeep",
+    href: "https://www.instagram.com/amitosh.__",
     icon: FaInstagram,
   },
   {
