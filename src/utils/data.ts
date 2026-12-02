@@ -4,7 +4,7 @@ import type { Experience, Project } from "@/types/global";
 
 export const socials = [
   { 
-    name: "Github",
+    name: "GitHub",
     href: "https://github.com/Amitoshdeep",
     icon: FaGithub,
   },
