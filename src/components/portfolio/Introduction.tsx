@@ -20,10 +20,10 @@ async function Introduction() {
     flex flex-col gap-7
       ">
         <Image
-          src="/avatar.webp"
+          src="/avatar-v2.webp"
           alt="Profile avatar"
-          width={128}
-          height={128}
+          width={256}
+          height={256}
           priority
           className="size-32 rounded-full border border-border object-cover"
         />
