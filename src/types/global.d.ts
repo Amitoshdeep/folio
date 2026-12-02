@@ -48,3 +48,13 @@ export type Experience = {
   startDate: string;
   endDate: string | null;
 };
+
+export type Project = {
+  id: string;
+  name: string;
+  description: string;
+  technologies: string[];
+  github?: string;
+  website?: string;
+  featured: boolean;
+};

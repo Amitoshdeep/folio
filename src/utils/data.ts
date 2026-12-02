@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
-import type { Experience } from "@/types/global";
+import type { Experience, Project } from "@/types/global";
 
 export const socials = [
   { 
@@ -40,5 +40,17 @@ export const experiences: Experience[] = [
     website: "https://techarchsoftwares.com/",
     startDate: "2026-10-01",
     endDate: null,
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: "1",
+    name: "Porto",
+    description:
+      "A lightweight CLI utility to inspect, manage and free occupied TCP ports.",
+    technologies: ["Python", "Typer", "Rich", "psutil"],
+    github: "https://github.com/Amitoshdeep/porto",
+    featured: true,
   },
 ];

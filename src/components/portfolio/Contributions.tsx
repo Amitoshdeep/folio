@@ -24,7 +24,7 @@ async function Contributions() {
         ACTIVITY
       </h2>
 
-      <p className="text-muted">
+      <p className="text-muted text-xl">
         GitHub contributions over the last year.
       </p>
 
