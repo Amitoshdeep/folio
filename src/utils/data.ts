@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import type { Experience } from "@/types/global";
 
 export const socials = [
   { 
@@ -28,3 +29,16 @@ export const socials = [
     icon: Mail,
   },
 ]
+
+export const experiences: Experience[] = [
+  {
+    id: "1",
+    company: "TechArch Softwares",
+    role: "Backend Engineer",
+    employmentType: "Internship",
+    logo: "/companies/techarch.png",
+    website: "https://techarchsoftwares.com/",
+    startDate: "2026-10-01",
+    endDate: null,
+  },
+];

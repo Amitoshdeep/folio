@@ -1,4 +1,5 @@
 import Contributions from "@/components/portfolio/Contributions"
+import Experience from "@/components/portfolio/Experience"
 import Introduction from "@/components/portfolio/Introduction"
 
 
@@ -13,6 +14,7 @@ function Page() {
     ">
       <Introduction />
       <Contributions />      
+      <Experience />
 
     </main>
   )
