@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Folio
 
-## Getting Started
+*自分らしく、少しずつ。*
 
-First, run the development server:
+*At my own pace, in my own way.*
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+A little corner of the internet that I call my own.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Folio is my personal portfolio and digital space — a place to share what I build, what I learn, and the things that interest me along the way.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Built from scratch, with simplicity and intention.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### Philosophy
 
-To learn more about Next.js, take a look at the following resources:
+Not everything needs to be complicated.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Folio is built around a few simple ideas:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Minimal, distraction-free design.
+- Functionality over unnecessary complexity.
+- Learning through building.
+- Small, meaningful improvements over time.
 
-## Deploy on Vercel
+### What's inside
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Personal introduction and social links.
+- GitHub statistics and contribution activity.
+- Professional experience.
+- Projects and developer tools.
+- Technical skills.
+- YouTube videos and livestreams.
+- Personal blogs and technical writings.
+- A custom content management system.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Database | MongoDB & Mongoose |
+| Authentication | Auth.js |
+| Media | Cloudinary |
+| Deployment | Vercel |
+
+### Development
+
+Folio is an ongoing project, built one piece at a time.
+
+It's not just a portfolio, but also a playground for exploring full-stack development, architecture, and the little details that make software feel good to use.
+
+### A little note
+
+This project will grow as I do.
+
+Some things might change, some might disappear, and some might stay exactly as they are. That's part of the journey.
+
+---
+
+*日々、少しずつ。*
+
+*A little better, every day.*
+
+Made with curiosity, patience, and probably too much music.
+
+[Amitoshdeep Singh](https://amitosh.site)
