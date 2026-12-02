@@ -1,4 +1,4 @@
-import { getGithubStats } from "@/lib/github";
+import { getGithubContributions, getGithubStats } from "@/lib/github";
 import { getYoutubeStats } from "@/lib/youtube";
 import { socials } from "@/utils/data"
 import { FaGithub, FaYoutube } from "react-icons/fa"
@@ -8,6 +8,10 @@ async function Introduction() {
     getGithubStats(),
     getYoutubeStats()
   ]);
+
+  const contributions = await getGithubContributions();
+
+  console.log(contributions);
 
   return (
     <section

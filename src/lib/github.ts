@@ -55,21 +55,42 @@ export async function getGithubStats(): Promise<GithubStats>{
 export async function getGithubContributions():
   Promise<GithubContributions | null> {
   try {
-    // 1. Read environment variables
+    const token = process.env.GITHUB_TOKEN;
+    const username = process.env.GITHUB_USERNAME;
 
-    // 2. Validate environment variables
+    if (!token || !username) {
+      throw new Error("Missing GitHub environment variables");
+    }
 
-    // 3. Send GraphQL request
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        query: CONTRIBUTIONS_QUERY,
+        variables: {
+          username: username
+        }
+      }),
+      next: {
+        revalidate: 1800
+      },
+    });
 
-    // 4. Check HTTP response
+    if (!res.ok) {
+      throw new Error("GraphQL query failed");
+    }
 
-    // 5. Parse JSON
+    const data = await res.json();
 
-    // 6. Check GraphQL errors
+    if (data.errors?.length) {
+      throw new Error("GraphQL query failed");
+    }
 
-    // 7. Return contribution calendar
-
-    return null;
+    return data.data?.user?.contributionsCollection
+    ?.contributionCalendar ?? null;
 
   } catch (e) {
     console.error("Failed to fetch GitHub contributions");
