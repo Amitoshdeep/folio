@@ -16,7 +16,7 @@ async function Introduction() {
   return (
     <section
     className="
-    flex flex-col gap-10
+    flex flex-col gap-7
       ">
 
       <div
