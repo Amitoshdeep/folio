@@ -38,17 +38,6 @@ export type GithubContributions = {
   weeks: ContributionWeek[];
 };
 
-export type Experience = {
-  id: string;
-  company: string;
-  role: string;
-  employmentType: string;
-  logo?: string;
-  website: string;
-  startDate: string;
-  endDate: string | null;
-};
-
 export type Project = {
   id: string;
   name: string;

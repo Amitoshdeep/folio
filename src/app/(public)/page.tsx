@@ -1,5 +1,4 @@
 import Contributions from "@/components/portfolio/Contributions"
-// import Experience from "@/components/portfolio/Experience"
 import Introduction from "@/components/portfolio/Introduction"
 import LatestBlogs from "@/components/portfolio/LatestBlogs"
 import LatestVideos from "@/components/portfolio/LatestVideos"
@@ -16,8 +15,7 @@ function Page() {
     flex flex-col gap-14
     ">
       <Introduction />
-      <Contributions />      
-      {/* <Experience /> */}
+      <Contributions />
       <Projects />
       <LatestVideos />
       <LatestBlogs />
