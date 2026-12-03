@@ -1,37 +1,57 @@
-import { socials } from "@/utils/data";
+import { getProfile } from "@/queries/profiles";
+import { FaGithub } from "react-icons/fa";
+import { Mail } from "lucide-react";
 
-export default function Footer() {
+const footerIcons = {
+  github: FaGithub,
+  email: Mail,
+};
+
+export default async function Footer() {
+  const profile = await getProfile();
+
+  const socials = profile?.socials.filter(
+    (social) =>
+      social.platform === "github" ||
+      social.platform === "email"
+  ) ?? [];
+
   return (
-    <footer className="border-t border-border pt-6 flex flex-col gap-8">
+    <footer className="flex flex-col gap-8 border-t border-border pt-6">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-muted/70">
-          © 2026 Amitoshdeep Singh
-        </p>
+        <span className="font-mono text-xs text-muted">
+          © 2026 {profile?.name ?? "Amitoshdeep Singh"}
+        </span>
 
-        <div className="flex items-center gap-4">
-          {socials
-            .filter((social) =>
-              ["GitHub", "Mail"].includes(social.name)
-            )
-            .map((social) => (
+        <div className="flex items-center gap-5">
+          {socials.map((social) => {
+            const Icon =
+              footerIcons[
+                social.platform as keyof typeof footerIcons
+              ];
+
+            return (
               <a
-                key={social.name}
-                href={social.href}
-                target={social.name === "Mail" ? undefined : "_blank"}
+                key={social.platform}
+                href={social.url}
+                target={
+                  social.platform === "email"
+                    ? undefined
+                    : "_blank"
+                }
                 rel="noopener noreferrer"
-                aria-label={social.name}
+                aria-label={social.platform}
+                className="text-muted hover:text-foreground transition-colors"
               >
-                <social.icon
-                  size={18}
-                  className="text-muted/70 hover:text-foreground transition-colors"
-                />
+                <Icon size={18} />
               </a>
-            ))}
+            );
+          })}
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-1">
-        <p lang="ja" className="text-sm text-muted">
+      <div className="flex flex-col items-center gap-2">
+        <p className="text-sm text-muted">
           日々、少しずつ。
         </p>
 

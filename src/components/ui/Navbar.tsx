@@ -1,16 +1,19 @@
 import Link from "next/link";
+import { getProfile } from "@/queries/profiles";
 
-export default function Navbar() {
+export default async function Navbar() {
+  const profile = await getProfile();
+
   return (
     <nav className="flex items-center justify-between gap-4 font-mono">
       <Link
         href="/"
-        className="text-foreground text-lg"
+        className="font-medium hover:text-muted transition-colors"
       >
         amitoshdeep
       </Link>
 
-      <div className="flex items-center gap-4 text-muted">
+      <div className="flex items-center gap-5 text-sm text-muted">
         <Link
           href="/projects"
           className="hover:text-foreground transition-colors"
@@ -25,14 +28,16 @@ export default function Navbar() {
           blogs
         </Link>
 
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-foreground transition-colors"
-        >
-          resume
-        </a>
+        {profile?.resume && (
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground transition-colors"
+          >
+            resume
+          </a>
+        )}
       </div>
     </nav>
   );
