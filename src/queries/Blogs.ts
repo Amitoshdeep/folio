@@ -86,3 +86,21 @@ export async function getBlogBySlug(slug: string){
     _id: blog._id.toString(),
   }
 }
+
+export async function getBlogsForSitemap() {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("blogs");
+
+  await connectDB();
+
+  const blogs = await Blog.find({ published: true })
+    .select("slug updatedAt -_id")
+    .lean();
+
+  return blogs.map((blog) => ({
+    slug: blog.slug,
+    updatedAt: blog.updatedAt,
+  }));
+}
