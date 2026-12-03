@@ -10,7 +10,7 @@ function Page() {
     <main
     className="
     mx-auto max-w-3xl w-full
-    px-6 py-12
+    px-3 py-12
     bg-background text-foreground
     flex flex-col gap-14
     ">
