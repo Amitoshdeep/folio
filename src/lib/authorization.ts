@@ -1,21 +1,12 @@
+import "server-only";
+
 import { auth } from "@/auth";
+import { isAdminEmail } from "@/lib/admin-access";
 
 export async function getAdminSession() {
   const session = await auth();
 
-  const adminEmail = process.env.ADMIN_EMAIL
-    ?.trim()
-    .toLowerCase();
-
-  const userEmail = session?.user?.email
-    ?.trim()
-    .toLowerCase();
-
-  if (!adminEmail || !userEmail) {
-    return null;
-  }
-
-  if (userEmail !== adminEmail) {
+  if (!session || !isAdminEmail(session.user?.email)) {
     return null;
   }
 

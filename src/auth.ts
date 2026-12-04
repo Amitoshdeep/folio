@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+import { isAdminEmail } from "@/lib/admin-access";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [Google],
@@ -9,26 +10,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
 
   callbacks: {
-    async signIn({ user, account, profile }) {
-      const adminEmail = process.env.ADMIN_EMAIL;
-
-      if (account?.provider !== "google") {
-        return false;
-      }
-
-      if (profile?.email_verified !== true) {
-        return false;
-      }
-
-      if (!adminEmail || !user.email) {
-        return false;
-      }
-
+    async signIn({ account, profile }) {
       return (
-        user.email.toLowerCase() ===
-        adminEmail.trim().toLowerCase()
-      );
-    },
+        account?.provider === "google" &&
+        profile?.email_verified === true &&
+        isAdminEmail(profile.email)
+        );
+      },
   },
 
   pages: {
