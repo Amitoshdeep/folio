@@ -159,7 +159,7 @@ export default async function ProjectList({
                   >
                     <Link
                       href={`/admin/projects/${project._id}/edit`}
-                      className="break-words text-sm
+                      className="wrap-break-word text-sm
                         font-medium hover:underline
                         underline-offset-4"
                     >
