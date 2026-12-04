@@ -6,6 +6,7 @@ import BlogFilters from "./BlogFilters";
 import Link from "next/link";
 import { ArrowUpRight, Pencil } from "lucide-react";
 import BlogPagination from "./BlogPagination";
+import DeleteBlogButton from "./DeleteBlogButton";
 
 export default async function BlogList({ searchParams }: BlogPageProps) {
   const params = await searchParams;
@@ -151,6 +152,10 @@ export default async function BlogList({ searchParams }: BlogPageProps) {
                         <ArrowUpRight size={16} />
                       </Link>
                     )}
+                    <DeleteBlogButton
+                      id={blog._id.toString()}
+                      title={blog.title}
+                    />
                   </div>
                 </td>
               </tr>

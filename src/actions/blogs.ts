@@ -184,3 +184,40 @@ export async function updateBlog(
 
   redirect("/admin/blogs");
 }
+
+export async function deleteBlog(
+  id: string
+): Promise<BlogActionState> {
+  await requireAdmin();
+
+  if (!isObjectIdOrHexString(id)) {
+    return {
+      message: "Invalid blog ID.",
+    };
+  }
+
+  try {
+    await connectDB();
+
+    const blog = await Blog.findByIdAndDelete(id);
+
+    if (!blog) {
+      return {
+        message: "Blog not found.",
+      };
+    }
+  } catch (error) {
+    console.error("Failed to delete blog:", error);
+
+    return {
+      message: "Failed to delete blog. Please try again.",
+    };
+  }
+
+  updateTag("blogs");
+
+  revalidatePath("/admin/blogs");
+  revalidatePath("/admin");
+
+  return {};
+}
