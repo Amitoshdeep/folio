@@ -72,3 +72,14 @@ export type BlogPageProps = {
     page?: string | string[];
   }>;
 };
+
+export type BlogActionState = {
+  message?: string;
+  errors?: {
+    title?: string[];
+    slug?: string[];
+    description?: string[];
+    content?: string[];
+    intent?: string[];
+  };
+};
