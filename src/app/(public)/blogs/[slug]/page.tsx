@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import { getBlogBySlug } from "@/queries/blogs";
-import MarkdownRenderer from "@/components/portfolio/MarkdownRenderer";
+import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
 
 type BlogPageProps = {
   params: Promise<{
