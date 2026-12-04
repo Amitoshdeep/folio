@@ -1,11 +1,43 @@
-import Markdown from "react-markdown";
+import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 
 import "highlight.js/styles/github-dark.css";
 
+import MermaidDiagram from "./MermaidDiagram";
+
 type MarkdownRendererProps = {
   content: string;
+};
+
+const markdownComponents: Components = {
+  pre({ node, children, ...props }) {
+    const codeNode = node?.children[0];
+
+    if (
+      codeNode?.type === "element" &&
+      codeNode.tagName === "code"
+    ) {
+      const classNames = codeNode.properties.className;
+
+      const isMermaid =
+        Array.isArray(classNames) &&
+        classNames.includes("language-mermaid");
+
+      if (isMermaid) {
+        const chart = codeNode.children
+          .map((child) =>
+            child.type === "text" ? child.value : ""
+          )
+          .join("")
+          .trim();
+
+        return <MermaidDiagram chart={chart} />;
+      }
+    }
+
+    return <pre {...props}>{children}</pre>;
+  },
 };
 
 export default function MarkdownRenderer({
@@ -34,7 +66,10 @@ export default function MarkdownRenderer({
     >
       <Markdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeHighlight]}
+        rehypePlugins={[
+          [rehypeHighlight, { plainText: ["mermaid"] }],
+        ]}
+        components={markdownComponents}
       >
         {content}
       </Markdown>
