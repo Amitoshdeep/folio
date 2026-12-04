@@ -16,6 +16,7 @@ import {
 
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
 import { calculateReadingTime } from "@/lib/blog-utils";
+import MermaidEditor from "./MermaidEditor";
 
 type EditorMode = "write" | "split" | "preview";
 
@@ -89,6 +90,43 @@ export default function MarkdownEditor({
     });
   }
 
+  function insertDiagram(chart: string) {
+    const textarea = textareaRef.current;
+
+    const start = textarea?.selectionStart ?? value.length;
+    const end = textarea?.selectionEnd ?? value.length;
+
+    const diagram = [
+      "",
+      "",
+      "```mermaid",
+      chart,
+      "```",
+      "",
+      "",
+    ].join("\n");
+
+    const nextValue =
+      value.slice(0, start) +
+      diagram +
+      value.slice(end);
+
+    if (nextValue.length > 100_000) {
+      window.alert("The article exceeds the content limit.");
+      return;
+    }
+
+    onChange(nextValue);
+
+    requestAnimationFrame(() => {
+      textarea?.focus();
+
+      const cursor = start + diagram.length;
+
+      textarea?.setSelectionRange(cursor, cursor);
+    });
+  }
+
   return (
     <div className="space-y-2">
       {/* Header */}
@@ -136,8 +174,12 @@ export default function MarkdownEditor({
                   type="button"
                   title={label}
                   aria-label={label}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => insertMarkdown(before, after)}
+                  onMouseDown={(event) =>
+                    event.preventDefault()
+                  }
+                  onClick={() =>
+                    insertMarkdown(before, after)
+                  }
                   className="rounded p-2 text-muted transition-colors
                     hover:bg-neutral-100 hover:text-foreground"
                 >
@@ -145,6 +187,15 @@ export default function MarkdownEditor({
                 </button>
               )
             )}
+
+            {/* Toolbar separator */}
+            <div
+              aria-hidden="true"
+              className="mx-1 h-5 w-px bg-border"
+            />
+
+            {/* Mermaid diagram editor */}
+            <MermaidEditor onInsert={insertDiagram} />
           </div>
         )}
 
@@ -162,19 +213,19 @@ export default function MarkdownEditor({
             id="blog-content"
             name="content"
             value={value}
-            onChange={(event) => onChange(event.target.value)}
+            onChange={(event) =>
+              onChange(event.target.value)
+            }
             placeholder="Start writing in Markdown..."
             spellCheck={false}
             maxLength={100_000}
             aria-invalid={Boolean(error)}
-            aria-describedby={error ? "blog-content-error" : undefined}
+            aria-describedby={
+              error ? "blog-content-error" : undefined
+            }
             className={`min-h-105 w-full resize-y bg-transparent
               p-4 font-mono text-sm leading-relaxed outline-none
-              ${
-                mode === "preview"
-                  ? "hidden"
-                  : "block"
-              }`}
+              ${mode === "preview" ? "hidden" : "block"}`}
           />
 
           {/* Markdown preview */}
@@ -187,7 +238,9 @@ export default function MarkdownEditor({
               }`}
             >
               {deferredContent.trim() ? (
-                <MarkdownRenderer content={deferredContent} />
+                <MarkdownRenderer
+                  content={deferredContent}
+                />
               ) : (
                 <p className="text-sm text-muted">
                   Your preview will appear here.
@@ -198,10 +251,11 @@ export default function MarkdownEditor({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2
-          border-t border-border px-4 py-2 font-mono text-xs text-muted"
+        <div
+          className="flex flex-wrap items-center justify-between gap-2
+            border-t border-border px-4 py-2 font-mono text-xs text-muted"
         >
-          <span>Markdown supported</span>
+          <span>Markdown & Mermaid supported</span>
 
           <div className="flex items-center gap-4">
             <span>{wordCount} words</span>
@@ -211,7 +265,10 @@ export default function MarkdownEditor({
       </div>
 
       {error && (
-        <p id="blog-content-error" className="text-xs text-red-600">
+        <p
+          id="blog-content-error"
+          className="text-xs text-red-600"
+        >
           {error}
         </p>
       )}
