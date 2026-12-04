@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-
+import Image from "next/image";
+import MediaUpload from "@/components/ui/MediaUpload";
 import {
   Plus,
   Trash2,
@@ -9,6 +10,7 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowUpRight,
+  FileText,
 } from "lucide-react";
 
 import { updateProfile } from "@/actions/profile";
@@ -61,6 +63,14 @@ export default function ProfileForm({
   const [bio, setBio] = useState(initialValues.bio);
   const [avatar, setAvatar] = useState(initialValues.avatar);
   const [resume, setResume] = useState(initialValues.resume);
+  const [avatarUploading, setAvatarUploading] =
+    useState(false);
+
+  const [resumeUploading, setResumeUploading] =
+    useState(false);
+
+  const isUploading =
+    avatarUploading || resumeUploading;
 
   const [socials, setSocials] = useState(() =>
     initialValues.socials.map((social, index) => ({
@@ -232,7 +242,7 @@ export default function ProfileForm({
         </section>
 
         {/* Assets */}
-        <section className="space-y-5 border-t border-border pt-6">
+        <section className="space-y-6 border-t border-border pt-6">
           <div>
             <h2 className="text-base font-semibold">
               Profile assets
@@ -244,63 +254,130 @@ export default function ProfileForm({
           </div>
 
           {/* Avatar */}
-          <div className="space-y-2">
-            <label
-              htmlFor="profile-avatar"
-              className="text-sm font-medium"
-            >
-              Avatar path
+          <div className="space-y-3">
+            <label className="text-sm font-medium">
+              Profile picture
             </label>
 
+            <div className="flex flex-wrap items-center gap-5
+              rounded-lg border border-border p-4"
+            >
+              <Image
+                src={avatar || "/avatar-v2.webp"}
+                alt="Profile picture"
+                width={88}
+                height={88}
+                className="size-22 rounded-full
+                  border border-border object-cover"
+              />
+
+              <div className="min-w-0 flex-1 space-y-3">
+                <MediaUpload
+                  kind="avatar"
+                  label="Change avatar"
+                  onUpload={setAvatar}
+                  onUploadingChange={setAvatarUploading}
+                  disabled={isPending || resumeUploading}
+                />
+
+                {avatar && (
+                  <button
+                    type="button"
+                    disabled={isUploading || isPending}
+                    onClick={() => setAvatar("")}
+                    className="text-xs text-red-600
+                      hover:underline disabled:opacity-50"
+                  >
+                    Reset to default
+                  </button>
+                )}
+              </div>
+            </div>
+
             <input
-              id="profile-avatar"
+              type="hidden"
               name="avatar"
               value={avatar}
-              onChange={(event) =>
-                setAvatar(event.target.value)
-              }
-              placeholder="/avatar-v2.webp"
-              maxLength={2048}
-              aria-invalid={Boolean(state.errors?.avatar)}
-              className={inputClass}
             />
-
-            <p className="text-xs text-muted">
-              Use an image from the public directory.
-              Leave empty to use the default avatar.
-            </p>
 
             <FieldError error={state.errors?.avatar?.[0]} />
           </div>
 
           {/* Resume */}
-          <div className="space-y-2">
-            <label
-              htmlFor="profile-resume"
-              className="text-sm font-medium"
-            >
-              Resume URL
+          <div className="space-y-3">
+            <label className="text-sm font-medium">
+              Resume
             </label>
 
-            <input
-              id="profile-resume"
-              name="resume"
-              value={resume}
-              onChange={(event) =>
-                setResume(event.target.value)
-              }
-              placeholder="/resume.pdf"
-              maxLength={2048}
-              aria-invalid={Boolean(state.errors?.resume)}
-              className={inputClass}
+            {resume ? (
+              <div className="flex items-center gap-3
+                rounded-lg border border-border p-4"
+              >
+                <FileText
+                  size={28}
+                  className="shrink-0 text-muted"
+                />
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium">
+                    Current resume
+                  </p>
+
+                  <a
+                    href={resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center
+                      gap-1 text-xs text-muted hover:underline"
+                  >
+                    View PDF
+                    <ArrowUpRight size={12} />
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  title="Remove resume"
+                  aria-label="Remove resume"
+                  disabled={isUploading || isPending}
+                  onClick={() => setResume("")}
+                  className="rounded p-2 text-muted
+                    hover:bg-red-50 hover:text-red-600
+                    disabled:opacity-50"
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-lg border border-dashed
+                border-border p-5 text-center
+                text-sm text-muted"
+              >
+                No resume uploaded.
+              </div>
+            )}
+
+            <MediaUpload
+              kind="resume"
+              label={resume ? "Replace resume" : "Upload resume"}
+              onUpload={setResume}
+              onUploadingChange={setResumeUploading}
+              disabled={isPending || avatarUploading}
             />
 
-            <p className="text-xs text-muted">
-              A local PDF path or an external URL.
-            </p>
+            <input
+              type="hidden"
+              name="resume"
+              value={resume}
+            />
 
             <FieldError error={state.errors?.resume?.[0]} />
           </div>
+
+          <p className="text-xs text-muted">
+            Uploaded assets become visible on your portfolio
+            after saving your profile.
+          </p>
         </section>
 
         {/* Social links */}
@@ -458,17 +535,24 @@ export default function ProfileForm({
 
         <button
           type="submit"
-          disabled={isPending}
+          disabled={isPending || isUploading}
           className="inline-flex items-center gap-2
             rounded-md bg-foreground px-4 py-2.5
             text-sm text-background hover:opacity-90
             disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isPending && (
-            <LoaderCircle size={15} className="animate-spin" />
+          {(isPending || isUploading) && (
+            <LoaderCircle
+              size={15}
+              className="animate-spin"
+            />
           )}
 
-          {isPending ? "Saving..." : "Save changes"}
+          {isUploading
+          ? "Uploading..."
+          : isPending
+            ? "Saving..."
+            : "Save changes"}
         </button>
       </div>
     </form>

@@ -72,8 +72,9 @@ export const profileSchema = z.object({
         (
           isLocalPath(value) &&
           /\.(png|jpg|jpeg|webp|avif)$/i.test(value)
-        ),
-      "Enter a local image path, such as /avatar-v2.webp."
+        ) ||
+        isCloudinaryImage(value),
+      "Enter a valid avatar path or Cloudinary image URL."
     ),
 
   resume: z
@@ -104,3 +105,29 @@ export const profileSchema = z.object({
 });
 
 export type ProfileInput = z.infer<typeof profileSchema>;
+
+function isCloudinaryImage(value: string) {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+
+  if (!cloudName) return false;
+
+  try {
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "res.cloudinary.com" &&
+      !url.port &&
+      !url.username &&
+      !url.password &&
+      !url.search &&
+      !url.hash &&
+      url.pathname.startsWith(
+        `/${cloudName}/image/upload/`
+      ) &&
+      /\.(jpg|jpeg|png|webp)$/i.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
