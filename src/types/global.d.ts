@@ -64,3 +64,10 @@ export type Blog = {
   readingTime: number;
   published: boolean;
 };
+
+export type BlogPageProps = {
+  searchParams: Promise<{
+    search?: string | string[];
+    status?: string | string[];
+  }>;
+};
