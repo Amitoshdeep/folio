@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
         </h1>
 
         <p className="text-xl text-muted">
-          A collection of things I've built, experimented
+          A collection of things I&apos;ve built, experimented
           with and learned from.
         </p>
       </div>

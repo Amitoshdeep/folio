@@ -93,7 +93,7 @@ export async function getGithubContributions():
     return data.data?.user?.contributionsCollection
     ?.contributionCalendar ?? null;
 
-  } catch (e) {
+  } catch {
     console.error("Failed to fetch GitHub contributions");
     return null;
   }

@@ -28,7 +28,7 @@ export default function BlogsPage({
         </h1>
 
         <p className="text-xl text-muted">
-          Thoughts, experiments and things I've
+          Thoughts, experiments and things I&apos;ve
           learned along the way.
         </p>
       </div>
