@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/authorization";
 import { connectDB } from "@/lib/mongodb";
 import Blog from "@/models/Blog";
+import { isObjectIdOrHexString } from "mongoose";
 
 type BlogFilters = {
   search?: string;
@@ -76,5 +77,26 @@ export async function getAdminBlogs({
       hasNextPage: currentPage < totalPages,
       hasPreviousPage: currentPage > 1,
     },
+  };
+}
+
+export async function getAdminBlogById(id: string) {
+  await requireAdmin();
+
+  if (!isObjectIdOrHexString(id)) {
+    return null;
+  }
+
+  await connectDB();
+
+  const blog = await Blog.findById(id).lean();
+
+  if (!blog) {
+    return null;
+  }
+
+  return {
+    ...blog,
+    _id: blog._id.toString(),
   };
 }

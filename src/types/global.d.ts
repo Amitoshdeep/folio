@@ -83,3 +83,19 @@ export type BlogActionState = {
     intent?: string[];
   };
 };
+
+export type BlogFormProps = {
+  action?: (
+    state: BlogActionState,
+    formData: FormData
+  ) => Promise<BlogActionState>;
+
+  initialValues?: {
+    title: string;
+    slug: string;
+    description: string;
+    content: string;
+  };
+
+  isPublished?: boolean;
+};

@@ -6,7 +6,7 @@ import { LoaderCircle } from "lucide-react";
 
 import { createBlog } from "@/actions/blogs";
 import { generateSlug } from "@/lib/blog-utils";
-import type { BlogActionState } from "@/types/global";
+import type { BlogActionState, BlogFormProps } from "@/types/global";
 
 import MarkdownEditor from "./MarkdownEditor";
 
@@ -16,20 +16,6 @@ const inputClass =
   "w-full rounded-md border border-border bg-transparent px-3 py-2 " +
   "text-sm outline-none transition-colors placeholder:text-muted " +
   "focus:border-foreground aria-invalid:border-red-500";
-
-type BlogFormProps = {
-  action?: (
-    state: BlogActionState,
-    formData: FormData
-  ) => Promise<BlogActionState>;
-
-  initialValues?: {
-    title: string;
-    slug: string;
-    description: string;
-    content: string;
-  };
-};
 
 function FieldError({ errors }: { errors?: string[] }) {
   if (!errors?.length) return null;
@@ -44,11 +30,14 @@ function FieldError({ errors }: { errors?: string[] }) {
 export default function BlogForm({
   action = createBlog,
   initialValues,
+  isPublished = false,
 }: BlogFormProps) {
   const [state, formAction, isPending] = useActionState(
     action,
     initialState
   );
+
+  const isEditing = Boolean(initialValues);
 
   const [title, setTitle] = useState(initialValues?.title ?? "");
   const [slug, setSlug] = useState(initialValues?.slug ?? "");
@@ -228,11 +217,24 @@ export default function BlogForm({
               name="intent"
               value="draft"
               disabled={isPending}
-              className="rounded-md border border-border px-4 py-2
-                text-sm transition-colors hover:bg-neutral-100
-                disabled:cursor-not-allowed"
+              onClick={(event) => {
+                if (
+                  isPublished &&
+                  !window.confirm(
+                    "Unpublish this blog? It will no longer be publicly accessible."
+                  )
+                ) {
+                  event.preventDefault();
+                }
+              }}
+              className={`rounded-md border px-4 py-2 text-sm
+                transition-colors disabled:cursor-not-allowed ${
+                  isPublished
+                    ? "border-red-200 text-red-600 hover:bg-red-50"
+                    : "border-border hover:bg-neutral-100"
+                }`}
             >
-              Save draft
+              {isPublished ? "Unpublish" : "Save draft"}
             </button>
 
             <button
@@ -244,7 +246,7 @@ export default function BlogForm({
                 text-sm text-background transition-opacity
                 hover:opacity-90 disabled:cursor-not-allowed"
             >
-              Publish
+              {isPublished && isEditing ? "Save changes" : "Publish"}
             </button>
           </div>
         </div>
