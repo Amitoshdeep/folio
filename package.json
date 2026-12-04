@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "media:scan": "tsx --env-file=.env scripts/media-cleanup.ts",
+    "media:cleanup": "tsx --env-file=.env scripts/media-cleanup.ts --delete"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
@@ -33,6 +35,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.21.0"
