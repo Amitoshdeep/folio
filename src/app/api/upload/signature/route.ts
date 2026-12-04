@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getAdminSession } from "@/lib/authorization";
 import { getCloudinary } from "@/lib/cloudinary";
 
-export const runtime = "nodejs";
+// export const runtime = "nodejs";
 
 const requestSchema = z.object({
   kind: z.enum(["avatar", "resume", "blog"]),
