@@ -69,5 +69,6 @@ export type BlogPageProps = {
   searchParams: Promise<{
     search?: string | string[];
     status?: string | string[];
+    page?: string | string[];
   }>;
 };

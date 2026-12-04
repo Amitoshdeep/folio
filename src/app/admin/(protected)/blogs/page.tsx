@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Plus, Pencil, ArrowUpRight, Search } from "lucide-react";
 import { getAdminBlogs } from "@/queries/admin-blogs";
 import { BlogPageProps } from "@/types/global";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { redirect } from "next/navigation";
 
 export default function AdminBlogsPage({
   searchParams,
@@ -35,9 +37,7 @@ export default function AdminBlogsPage({
   );
 }
 
-async function BlogList({
-  searchParams,
-}: BlogPageProps) {
+async function BlogList({ searchParams }: BlogPageProps) {
   const params = await searchParams;
 
   const search =
@@ -46,15 +46,31 @@ async function BlogList({
       : "";
 
   const status =
-    params.status === "published" ||
-    params.status === "draft"
+    params.status === "published" || params.status === "draft"
       ? params.status
       : "all";
 
-  const { blogs } = await getAdminBlogs({
+  const requestedPage =
+    typeof params.page === "string"
+      ? Number(params.page)
+      : 1;
+
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
+
+  const { blogs, pagination } = await getAdminBlogs({
     search,
     status,
+    page,
   });
+
+  const lastPage = Math.max(1, pagination.totalPages);
+
+  if (page > lastPage) {
+    redirect(buildPageUrl(lastPage, search, status));
+  }
 
   const hasFilters = search !== "" || status !== "all";
   if (blogs.length === 0) {
@@ -85,7 +101,7 @@ async function BlogList({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <BlogFilters search={search} status={status} />
 
       <div className="overflow-x-auto">
@@ -173,9 +189,11 @@ async function BlogList({
         </table>
       </div>
 
-      <p className="text-xs text-muted">
-        Showing {blogs.length} {blogs.length === 1 ? "blog" : "blogs"}
-      </p>
+      <BlogPagination
+        pagination={pagination}
+        search={search}
+        status={status}
+      />
     </div>
   );
 }
@@ -265,5 +283,119 @@ function BlogFilters({
         </Link>
       )}
     </form>
+  );
+}
+
+function buildPageUrl(
+  page: number,
+  search: string,
+  status: string
+) {
+  const params = new URLSearchParams();
+
+  if (search) params.set("search", search);
+  if (status !== "all") params.set("status", status);
+  if (page > 1) params.set("page", String(page));
+
+  const query = params.toString();
+
+  return query ? `/admin/blogs?${query}` : "/admin/blogs";
+}
+
+type PaginationProps = {
+  pagination: {
+    currentPage: number;
+    totalPages: number;
+    totalBlogs: number;
+    limit: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+  };
+  search: string;
+  status: string;
+};
+
+function BlogPagination({
+  pagination,
+  search,
+  status,
+}: PaginationProps) {
+  const {
+    currentPage,
+    totalPages,
+    totalBlogs,
+    limit,
+    hasNextPage,
+    hasPreviousPage,
+  } = pagination;
+
+  const start = (currentPage - 1) * limit + 1;
+  const end = Math.min(currentPage * limit, totalBlogs);
+
+  const buttonClass =
+    "flex size-8 items-center justify-center rounded-md border border-neutral-200 transition-colors hover:bg-neutral-100";
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 pt-4">
+      <p className="text-xs text-muted">
+        Showing {start}–{end} of {totalBlogs}{" "}
+        {totalBlogs === 1 ? "blog" : "blogs"}
+      </p>
+
+      {totalPages > 1 && (
+        <nav
+          aria-label="Blog pagination"
+          className="flex items-center gap-3"
+        >
+          {hasPreviousPage ? (
+            <Link
+              href={buildPageUrl(
+                currentPage - 1,
+                search,
+                status
+              )}
+              className={buttonClass}
+              aria-label="Previous page"
+            >
+              <ChevronLeft size={16} />
+            </Link>
+          ) : (
+            <button
+              disabled
+              aria-label="Previous page"
+              className={`${buttonClass} opacity-40`}
+            >
+              <ChevronLeft size={16} />
+            </button>
+          )}
+
+          <span className="text-xs tabular-nums text-muted">
+            {currentPage} / {totalPages}
+          </span>
+
+          {hasNextPage ? (
+            <Link
+              href={buildPageUrl(
+                currentPage + 1,
+                search,
+                status
+              )}
+              className={buttonClass}
+              aria-label="Next page"
+            >
+              <ChevronRight size={16} />
+            </Link>
+          ) : (
+            <button
+              disabled
+              aria-label="Next page"
+              className={`${buttonClass} opacity-40`}
+            >
+              <ChevronRight size={16} />
+            </button>
+          )}
+        </nav>
+      )}
+    </div>
   );
 }

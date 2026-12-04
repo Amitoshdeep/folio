@@ -5,21 +5,34 @@ import Blog from "@/models/Blog";
 type BlogFilters = {
   search?: string;
   status?: "all" | "published" | "draft";
+  page?: number;
 };
 
 export async function getAdminBlogs({
   search,
   status = "all",
+  page = 1,
 }: BlogFilters = {}) {
   await requireAdmin();
   await connectDB();
 
+  // Pagination
+  const limit = 10;
+
+  const currentPage =
+    Number.isSafeInteger(page) && page > 0
+      ? Math.min(page, Math.floor(Number.MAX_SAFE_INTEGER / limit))
+      : 1;
+
+  const skip = (currentPage - 1) * limit;
+
+  // Dynamic filters
   const filters: {
     title?: { $regex: string; $options: string };
     published?: boolean;
   } = {};
 
-  const searchTerm = search?.trim();
+  const searchTerm = search?.trim().slice(0, 100);
 
   if (searchTerm) {
     const escapedSearch = searchTerm.replace(
@@ -39,10 +52,29 @@ export async function getAdminBlogs({
     filters.published = false;
   }
 
-  const blogs = await Blog.find(filters)
-    .sort({ updatedAt: -1 })
-    .select("_id title slug published readingTime updatedAt publishedAt")
-    .lean();
+  // Concurrent database queries
+  const [blogs, totalBlogs] = await Promise.all([
+    Blog.find(filters)
+      .sort({ updatedAt: -1, _id: -1 })
+      .skip(skip)
+      .limit(limit)
+      .select("_id title slug published readingTime updatedAt publishedAt")
+      .lean(),
 
-  return { blogs };
+    Blog.countDocuments(filters),
+  ]);
+
+  const totalPages = Math.ceil(totalBlogs / limit);
+
+  return {
+    blogs,
+    pagination: {
+      currentPage,
+      totalPages,
+      totalBlogs,
+      limit,
+      hasNextPage: currentPage < totalPages,
+      hasPreviousPage: currentPage > 1,
+    },
+  };
 }
