@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import Image from "next/image";
 import MediaUpload from "@/components/ui/MediaUpload";
 import {
@@ -22,6 +22,7 @@ import type {
 
 type ProfileFormProps = {
   initialValues: ProfileFields;
+  children: ReactNode;
 };
 
 const initialState: ProfileActionState = {};
@@ -54,6 +55,7 @@ function FieldError({ error }: { error?: string }) {
 
 export default function ProfileForm({
   initialValues,
+  children,
 }: ProfileFormProps) {
   const [state, formAction, isPending] =
     useActionState(updateProfile, initialState);
@@ -121,43 +123,43 @@ export default function ProfileForm({
 
   return (
     <form action={formAction} className="space-y-8">
-      {/* Actions */}
-      <div className="flex flex-wrap items-center
-        justify-between gap-3 border-b border-border pb-5"
-      >
-        <a
-          href="/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1
-            text-xs text-muted hover:text-foreground"
-        >
-          View public profile
-          <ArrowUpRight size={13} />
-        </a>
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
+        {children}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1
+              text-xs text-muted hover:text-foreground"
+          >
+            View public profile
+            <ArrowUpRight size={13} />
+          </a>
 
-        <button
-          type="submit"
-          disabled={isPending || isUploading}
-          className="inline-flex items-center gap-2
-            rounded-md bg-foreground px-4 py-2.5
-            text-sm text-background hover:opacity-90
-            disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {(isPending || isUploading) && (
-            <LoaderCircle
-              size={15}
-              className="animate-spin"
-            />
-          )}
+          <button
+            type="submit"
+            disabled={isPending || isUploading}
+            className="inline-flex items-center gap-2
+              rounded-md bg-foreground px-4 py-2.5
+              text-sm text-background hover:opacity-90
+              disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {(isPending || isUploading) && (
+              <LoaderCircle
+                size={15}
+                className="animate-spin"
+              />
+            )}
 
-          {isUploading
-          ? "Uploading..."
-          : isPending
-            ? "Saving..."
-            : "Save changes"}
-        </button>
-      </div>
+            {isUploading
+            ? "Uploading..."
+            : isPending
+              ? "Saving..."
+              : "Save changes"}
+          </button>
+        </div>
+      </header>
 
       {/* Feedback */}
       {state.message && (

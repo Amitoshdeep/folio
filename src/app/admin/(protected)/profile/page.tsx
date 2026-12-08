@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import type { Metadata } from "next";
 
@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   title: "Manage Profile",
 };
 
-async function ProfileContent() {
+async function ProfileContent({ children }: { children: ReactNode }) {
   const profile = await getAdminProfile();
 
-  return <ProfileForm initialValues={profile} />;
+  return <ProfileForm initialValues={profile}>{children}</ProfileForm>;
 }
 
 function ProfileSkeleton() {
@@ -56,21 +56,30 @@ function ProfileSkeleton() {
 }
 
 export default function AdminProfilePage() {
+  const heading = (
+    <div>
+      <h1 className="text-2xl font-semibold tracking-tight">
+        Profile.
+      </h1>
+
+      <p className="mt-1 text-sm text-muted">
+        Manage your personal information and online presence.
+      </p>
+    </div>
+  );
+
   return (
-    <section className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Profile.
-        </h1>
-
-        <p className="mt-1 text-sm text-muted">
-          Manage your personal information and online presence.
-        </p>
-      </div>
-
-      <Suspense fallback={<ProfileSkeleton />}>
-        <ProfileContent />
+    <section>
+      <Suspense
+        fallback={
+          <div className="space-y-6">
+            {heading}
+            <ProfileSkeleton />
+          </div>
+        }
+      >
+        <ProfileContent>{heading}</ProfileContent>
       </Suspense>
     </section>
   );
-} 
+}
