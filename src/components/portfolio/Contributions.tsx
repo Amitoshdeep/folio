@@ -55,7 +55,7 @@ async function Contributions() {
                     {/* Month label */}
                     <div className="relative h-6">
                       {showMonth && (
-                        <span className="absolute text-[10px] font-mono text-muted/90">
+                        <span className="absolute whitespace-nowrap text-[10px] font-mono text-muted/90">
                           {monthFormatter.format(
                             new Date(firstDay.date)
                           )}
