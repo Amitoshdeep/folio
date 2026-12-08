@@ -18,10 +18,11 @@ import { updateProfile } from "@/actions/profile";
 import type {
   ProfileFields,
   ProfileActionState,
-} from "@/types/global";
+} from "@/types/profile";
 
 type ProfileFormProps = {
   initialValues: ProfileFields;
+  socialPlatforms: string[];
   children: ReactNode;
 };
 
@@ -31,17 +32,6 @@ const inputClass =
   "w-full rounded-md border border-border " +
   "bg-transparent px-3 py-2.5 text-sm " +
   "outline-none focus:border-neutral-500";
-
-const socialPlatforms = [
-  "GitHub",
-  "LinkedIn",
-  "Instagram",
-  "Mail",
-  "YouTube",
-  "Twitter",
-  "Discord",
-  "Website",
-];
 
 function FieldError({ error }: { error?: string }) {
   if (!error) return null;
@@ -55,6 +45,7 @@ function FieldError({ error }: { error?: string }) {
 
 export default function ProfileForm({
   initialValues,
+  socialPlatforms,
   children,
 }: ProfileFormProps) {
   const [state, formAction, isPending] =

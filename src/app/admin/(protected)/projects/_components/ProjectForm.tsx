@@ -9,7 +9,7 @@ import { createProject } from "@/actions/projects";
 import type {
   ProjectActionState,
   ProjectFields,
-} from "@/types/global";
+} from "@/types/project";
 
 type ProjectFormProps = {
   action?: (

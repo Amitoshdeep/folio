@@ -1,20 +1,8 @@
+import { resolveSocialPlatform, socialIcons } from "@/lib/social-icons";
 import { getProfile } from "@/queries/profiles";
-import { FaGithub } from "react-icons/fa";
-import { Mail } from "lucide-react";
-
-const footerIcons = {
-  github: FaGithub,
-  email: Mail,
-};
 
 export default async function Footer() {
   const profile = await getProfile();
-
-  const socials = profile?.socials.filter(
-    (social) =>
-      social.platform === "github" ||
-      social.platform === "email"
-  ) ?? [];
 
   return (
     <footer className="flex flex-col gap-8 border-t border-border pt-6">
@@ -24,18 +12,19 @@ export default async function Footer() {
         </span>
 
         <div className="flex items-center gap-5">
-          {socials.map((social) => {
-            const Icon =
-              footerIcons[
-                social.platform as keyof typeof footerIcons
-              ];
+          {profile?.socials.map((social) => {
+            const platform = resolveSocialPlatform(social.platform);
+
+            if (platform !== "github" && platform !== "email") return null;
+
+            const Icon = socialIcons[platform];
 
             return (
               <a
                 key={social.platform}
                 href={social.url}
                 target={
-                  social.platform === "email"
+                  platform === "email"
                     ? undefined
                     : "_blank"
                 }

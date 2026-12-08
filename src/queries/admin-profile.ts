@@ -2,7 +2,7 @@ import Profile from "@/models/Profile";
 import { connectDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/authorization";
 
-import type { ProfileFields } from "@/types/global";
+import type { ProfileFields } from "@/types/profile";
 
 export async function getAdminProfile(): Promise<ProfileFields> {
   await requireAdmin();

@@ -8,7 +8,7 @@ import { connectDB } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/authorization";
 import { profileSchema } from "@/validations/profile";
 
-import type { ProfileActionState } from "@/types/global";
+import type { ProfileActionState } from "@/types/profile";
 
 export async function updateProfile(
   _prevState: ProfileActionState,

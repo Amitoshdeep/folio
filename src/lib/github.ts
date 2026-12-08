@@ -1,4 +1,4 @@
-import { GithubContributions, GithubStats } from "@/types/global";
+import type { GithubContributions, GithubStats } from "@/types/github";
 
 const CONTRIBUTIONS_QUERY = `
   query($username: String!) {

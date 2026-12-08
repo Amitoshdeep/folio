@@ -2,7 +2,7 @@ import type {
   MediaKind,
   UploadSignature,
   MediaUploadResult,
-} from "@/types/global";
+} from "@/types/media";
 
 export const mediaRules = {
   avatar: {

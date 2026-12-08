@@ -1,5 +1,5 @@
 import { getGithubContributions } from "@/lib/github";
-import type { ContributionLevel } from "@/types/global";
+import type { ContributionLevel } from "@/types/github";
 
 const contributionColors: Record<ContributionLevel, string> = {
   NONE: "bg-neutral-200/60",

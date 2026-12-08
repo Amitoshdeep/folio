@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/authorization";
 import type {
   ProjectFilters,
   ProjectFields,
-} from "@/types/global";
+} from "@/types/project";
 
 export async function getAdminProjects({
   search = "",

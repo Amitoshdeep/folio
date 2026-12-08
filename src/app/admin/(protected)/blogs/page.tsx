@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { BlogPageProps } from "@/types/global";
+import type { BlogPageProps } from "@/types/blog";
 import BlogsSkeleton from "./_components/BlogsSkeleton";
 import BlogList from "./_components/BlogList";
 

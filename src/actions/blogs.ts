@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/authorization";
 import { connectDB } from "@/lib/mongodb";
 import { calculateReadingTime } from "@/lib/blog-utils";
 import { blogSchema } from "@/validations/blog";
-import type { BlogActionState } from "@/types/global";
+import type { BlogActionState } from "@/types/blog";
 import { isObjectIdOrHexString } from "mongoose";
 
 import Blog from "@/models/Blog";

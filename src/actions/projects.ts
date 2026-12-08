@@ -12,7 +12,7 @@ import { projectSchema } from "@/validations/project";
 
 import type {
   ProjectActionState,
-} from "@/types/global";
+} from "@/types/project";
 
 function parseProjectForm(formData: FormData) {
   return projectSchema.safeParse({

@@ -1,22 +1,8 @@
 import { getGithubStats } from "@/lib/github";
+import { resolveSocialPlatform, socialIcons } from "@/lib/social-icons";
 import { getYoutubeStats } from "@/lib/youtube";
 import { getProfile } from "@/queries/profiles";
 import Image from "next/image";
-import { Mail } from "lucide-react";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaInstagram,
-  FaYoutube
-} from "react-icons/fa";
-
-const socialIcons = {
-  github: FaGithub,
-  linkedin: FaLinkedin,
-  instagram: FaInstagram,
-  youtube: FaYoutube,
-  email: Mail
-};
 
 async function Introduction() {
   const [githubStats, youtubeStats, profile] = await Promise.all([
@@ -52,18 +38,19 @@ async function Introduction() {
         </p>
       </div>
 
-      <div className="flex gap-7.5 items-center">
+      <div className="flex flex-wrap items-center gap-7.5">
         {profile.socials.map((social) => {
-          const Icon =
-            socialIcons[social.platform as keyof typeof socialIcons];
+          const platform = resolveSocialPlatform(social.platform);
 
-          if (!Icon) return null;
+          if (!platform) return null;
+
+          const Icon = socialIcons[platform];
 
           return (
             <a
               key={social.platform}
               href={social.url}
-              target={social.platform === "email" ? undefined : "_blank"}
+              target={platform === "email" ? undefined : "_blank"}
               rel="noopener noreferrer"
               aria-label={social.platform}
             >
@@ -78,13 +65,13 @@ async function Introduction() {
 
       <div className="flex flex-col gap-3 font-mono text-sm text-muted/90 sm:text-base">
         <div className="flex items-center gap-2">
-          <FaYoutube />
+          <socialIcons.youtube />
           {youtubeStats.subscribers ?? "-"} subscribers ·{" "}
           {youtubeStats.videos ?? "-"} videos
         </div>
 
         <div className="flex items-center gap-2">
-          <FaGithub />
+          <socialIcons.github />
           {githubStats.followers ?? "-"} followers ·{" "}
           {githubStats.repos ?? "-"} repos
         </div>

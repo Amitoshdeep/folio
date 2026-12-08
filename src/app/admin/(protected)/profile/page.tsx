@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 
 import type { Metadata } from "next";
+import { socialIcons } from "@/lib/social-icons";
 
 import { getAdminProfile } from "@/queries/admin-profile";
 
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
 async function ProfileContent({ children }: { children: ReactNode }) {
   const profile = await getAdminProfile();
 
-  return <ProfileForm initialValues={profile}>{children}</ProfileForm>;
+  return (
+    <ProfileForm initialValues={profile} socialPlatforms={Object.keys(socialIcons)}>
+      {children}
+    </ProfileForm>
+  );
 }
 
 function ProfileSkeleton() {

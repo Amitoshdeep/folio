@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 import { uploadMedia, mediaRules } from "@/lib/upload";
-import type { MediaKind } from "@/types/global";
+import type { MediaKind } from "@/types/media";
 
 type MediaUploadProps = {
   kind: MediaKind;

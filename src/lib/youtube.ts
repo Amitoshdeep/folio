@@ -1,5 +1,4 @@
-import { YoutubeStats } from "@/types/global";
-import type { YoutubeVideo } from "@/types/global";
+import type { YoutubeStats, YoutubeVideo } from "@/types/youtube";
 
 export async function getYoutubeStats(): Promise<YoutubeStats> {
   try {

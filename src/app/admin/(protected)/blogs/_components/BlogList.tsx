@@ -1,5 +1,5 @@
 import { getAdminBlogs } from "@/queries/admin-blogs";
-import { BlogPageProps } from "@/types/global";
+import type { BlogPageProps } from "@/types/blog";
 import { redirect } from "next/navigation";
 import buildPageUrl from "../_utils/buildPageUrl";
 import BlogFilters from "./BlogFilters";

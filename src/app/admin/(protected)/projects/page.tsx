@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Plus } from "lucide-react";
 
 import type { Metadata } from "next";
-import type { ProjectPageProps } from "@/types/global";
+import type { ProjectPageProps } from "@/types/project";
 
 import ProjectList from "./_components/ProjectList";
 

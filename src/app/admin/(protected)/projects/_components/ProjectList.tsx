@@ -13,7 +13,7 @@ import { getAdminProjects } from "@/queries/admin-projects";
 import type {
   ProjectPageProps,
   ProjectStatus,
-} from "@/types/global";
+} from "@/types/project";
 
 import ProjectFilters from "./ProjectFilters";
 import ProjectRowActions from "./ProjectRowActions";

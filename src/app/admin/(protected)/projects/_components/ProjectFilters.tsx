@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 
 import type {
   ProjectStatus,
-} from "@/types/global";
+} from "@/types/project";
 
 type ProjectFiltersProps = {
   search: string;

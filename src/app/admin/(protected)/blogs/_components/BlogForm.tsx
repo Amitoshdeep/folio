@@ -6,7 +6,7 @@ import { LoaderCircle } from "lucide-react";
 
 import { createBlog } from "@/actions/blogs";
 import { generateSlug } from "@/lib/blog-utils";
-import type { BlogActionState, BlogFormProps } from "@/types/global";
+import type { BlogActionState, BlogFormProps } from "@/types/blog";
 
 import MarkdownEditor from "./MarkdownEditor";
 

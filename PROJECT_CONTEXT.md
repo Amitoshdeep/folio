@@ -232,7 +232,7 @@ Validation currently consists of these schema constraints, auth email/provider c
 
 Public blog and project queries use lean results and stringify MongoDB IDs where returned. Admin reads keep ObjectIds server-side and stringify/interpolate them for React keys and edit URLs. Time fields remain dates from MongoDB; cards accept Date or string and tolerate null publication dates.
 
-`src/types/global.d.ts` exports GitHub and YouTube statistics, YouTube videos, contribution levels/days/weeks/calendar, structural `Project` and `Blog` types, and admin `BlogPageProps` with promised `search`, `status`, and `page` fields that allow strings or string arrays. Query results are inferred from Mongoose. The structural `Blog` and `Project` types use `id` and the former assumes a string publication date, so they do not describe the current query shapes. `GithubContributions` is declared twice in this file. Public routes define their own narrower prop types. `getAdminBlogs` defines a local, non-exported `BlogFilters` input type.
+Shared types live in `src/types/blog.ts`, `project.ts`, `profile.ts`, `media.ts`, `github.ts`, and `youtube.ts`. The admin blog and project page props use promised `search`, `status`, and `page` fields that accept strings or string arrays. Mongoose queries infer their result types. The structural `Blog` and `Project` types use `id`, and `Blog` uses a string publication date. Public routes define their own narrower prop types. `getAdminBlogs` defines a local `BlogFilters` input type.
 
 ## Public blog and Markdown
 
