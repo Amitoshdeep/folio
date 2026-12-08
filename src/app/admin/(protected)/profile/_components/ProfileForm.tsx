@@ -9,6 +9,8 @@ import {
   LoaderCircle,
   CheckCircle2,
   AlertCircle,
+  ArrowDown,
+  ArrowUp,
   ArrowUpRight,
   FileText,
 } from "lucide-react";
@@ -32,6 +34,9 @@ const inputClass =
   "w-full rounded-md border border-border " +
   "bg-transparent px-3 py-2.5 text-sm " +
   "outline-none focus:border-neutral-500";
+
+const moveButtonClass =
+  "rounded p-2 text-muted hover:bg-neutral-100 hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
 
 function FieldError({ error }: { error?: string }) {
   if (!error) return null;
@@ -89,6 +94,25 @@ export default function ProfileForm({
     setSocials((previous) =>
       previous.filter((social) => social.id !== id)
     );
+  }
+
+  function moveSocial(id: string, direction: -1 | 1) {
+    setSocials((previous) => {
+      const index = previous.findIndex((social) => social.id === id);
+      const destination = index + direction;
+
+      if (index < 0 || destination < 0 || destination >= previous.length) {
+        return previous;
+      }
+
+      const reordered = [...previous];
+      [reordered[index], reordered[destination]] = [
+        reordered[destination],
+        reordered[index],
+      ];
+
+      return reordered;
+    });
   }
 
   function updateSocial(
@@ -472,16 +496,38 @@ export default function ProfileForm({
                   Link {index + 1}
                 </span>
 
-                <button
-                  type="button"
-                  onClick={() => removeSocial(social.id)}
-                  title="Remove social link"
-                  aria-label={`Remove social link ${index + 1}`}
-                  className="rounded p-1.5 text-muted
-                    hover:bg-red-50 hover:text-red-600"
-                >
-                  <Trash2 size={15} />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => moveSocial(social.id, -1)}
+                    disabled={index === 0}
+                    title="Move up"
+                    aria-label={`Move social link ${index + 1} up`}
+                    className={moveButtonClass}
+                  >
+                    <ArrowUp size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveSocial(social.id, 1)}
+                    disabled={index === socials.length - 1}
+                    title="Move down"
+                    aria-label={`Move social link ${index + 1} down`}
+                    className={moveButtonClass}
+                  >
+                    <ArrowDown size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeSocial(social.id)}
+                    title="Remove social link"
+                    aria-label={`Remove social link ${index + 1}`}
+                    className="rounded p-2 text-muted
+                      hover:bg-red-50 hover:text-red-600"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
               </div>
 
               <div className="grid gap-3
