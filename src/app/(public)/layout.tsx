@@ -10,7 +10,7 @@ export default function PublicLayout({
     <div className="mx-auto max-w-3xl w-full px-6 py-10 flex flex-col gap-12 min-h-screen">
       <Navbar />
 
-      <main className="flex flex-col gap-12 flex-1">
+      <main className="flex flex-col gap-12 flex-1 max-sm:wrap-anywhere">
         {children}
       </main>
 

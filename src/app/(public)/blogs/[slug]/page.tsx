@@ -74,11 +74,11 @@ async function BlogArticle({
   return (
     <article className="flex min-w-0 flex-col gap-8">
       <header className="flex flex-col gap-4 border-b border-border pb-8">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+        <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight">
           {blog.title}
         </h1>
 
-        <p className="text-xl text-muted leading-relaxed">
+        <p className="text-base text-muted leading-relaxed sm:text-xl">
           {blog.description}
         </p>
 

@@ -23,11 +23,11 @@ export default function BlogsPage({
   return (
     <section className="flex flex-1 flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold">
+        <h1 className="text-2xl font-semibold sm:text-3xl">
           Blogs
         </h1>
 
-        <p className="text-xl text-muted">
+        <p className="text-base text-muted sm:text-xl">
           Thoughts, experiments and things I&apos;ve
           learned along the way.
         </p>

@@ -27,19 +27,34 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
+html::-webkit-scrollbar {
+  width: 2px;
+}
+
 .activity-scrollbar::-webkit-scrollbar {
   height: 2px;
 }
 
+html::-webkit-scrollbar-track,
 .activity-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
+html::-webkit-scrollbar-thumb,
 .activity-scrollbar::-webkit-scrollbar-thumb {
   background: #000000;
   border-radius: 0;
 }
 
+html::-webkit-scrollbar-button,
 .activity-scrollbar::-webkit-scrollbar-button {
   display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .activity-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #000 transparent;
+  }
 }

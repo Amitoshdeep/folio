@@ -26,7 +26,7 @@ export default async function Projects() {
           </Link>
         </div>
 
-        <p className="text-muted text-xl">
+        <p className="text-muted text-base sm:text-xl">
           Some of the things I&apos;ve been building.
         </p>
       </div>

@@ -13,11 +13,11 @@ export default async function ProjectsPage() {
   return (
     <section className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold">
+        <h1 className="text-2xl font-semibold sm:text-3xl">
           Projects
         </h1>
 
-        <p className="text-xl text-muted">
+        <p className="text-base text-muted sm:text-xl">
           A collection of things I&apos;ve built, experimented
           with and learned from.
         </p>

@@ -8,7 +8,7 @@ export default function BlogNotFound() {
         ERROR 404
       </span>
 
-      <h1 className="text-3xl font-semibold">
+      <h1 className="text-2xl font-semibold sm:text-3xl">
         Blog not found.
       </h1>
 

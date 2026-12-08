@@ -39,15 +39,15 @@ async function Introduction() {
       />
 
       <div className="flex flex-col gap-5">
-        <h1 className="font-semibold text-3xl">
+        <h1 className="font-semibold text-2xl sm:text-3xl">
           {profile.name}
         </h1>
 
-        <p className="text-muted text-xl">
+        <p className="text-muted text-base sm:text-xl">
           {profile.title}
         </p>
 
-        <p className="text-muted text-xl">
+        <p className="text-muted text-base sm:text-xl">
           {profile.bio}
         </p>
       </div>
@@ -76,7 +76,7 @@ async function Introduction() {
         })}
       </div>
 
-      <div className="flex flex-col gap-3 font-mono text-muted/90">
+      <div className="flex flex-col gap-3 font-mono text-sm text-muted/90 sm:text-base">
         <div className="flex items-center gap-2">
           <FaYoutube />
           {youtubeStats.subscribers ?? "-"} subscribers ·{" "}
