@@ -18,7 +18,7 @@ export default function BlogCard({ blog }: BlogCardProps) {
       className="group flex flex-col gap-3 border border-border p-5 hover:bg-neutral-100 transition-colors"
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-lg font-medium">
+        <h3 className="line-clamp-2 text-lg font-medium">
           {blog.title}
         </h3>
 
@@ -28,7 +28,7 @@ export default function BlogCard({ blog }: BlogCardProps) {
         />
       </div>
 
-      <p className="text-muted leading-relaxed">
+      <p className="text-muted leading-relaxed line-clamp-3">
         {blog.description}
       </p>
 
