@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+
 const links = [
   { label: "Overview", href: "/admin" },
   { label: "Profile", href: "/admin/profile" },
   { label: "Projects", href: "/admin/projects" },
   { label: "Blogs", href: "/admin/blogs" },
+  { label: "Gallery", href: "/admin/gallery"},
 ];
 
 export default function AdminNav() {

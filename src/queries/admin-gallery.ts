@@ -102,3 +102,20 @@ export async function getAdminGalleryImageById(
     published: image.published ?? false,
   };
 }
+
+export async function getAdminGalleryStats() {
+  await requireAdmin();
+  await connectDB();
+
+  const [totalImages, publishedImages] =
+    await Promise.all([
+      Gallery.countDocuments(),
+      Gallery.countDocuments({ published: true }),
+    ]);
+
+  return {
+    totalImages,
+    publishedImages,
+    draftImages: totalImages - publishedImages,
+  };
+}
