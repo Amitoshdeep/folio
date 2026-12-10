@@ -8,7 +8,7 @@ export default async function Navbar() {
     "whitespace-nowrap transition-colors hover:text-foreground";
 
   return (
-    <header className="sticky top-0 z-50 bg-background">
+    <header>
       <nav className="flex items-center justify-between gap-2 py-3 font-mono sm:gap-4">
         <Link
           href="/"
