@@ -34,6 +34,13 @@ export const mediaRules = {
     ],
     description: "JPG, PNG, WebP, GIF · Max 5 MB",
   },
+
+  gallery: {
+    maxSize: 10 * 1024 * 1024,
+    accept: "image/jpeg,image/png,image/webp",
+    types: ["image/jpeg", "image/png", "image/webp"],
+    description: "JPG, PNG or WebP (max 10 MB)",
+  },
 };
 
 export async function uploadMedia(
@@ -137,6 +144,16 @@ export async function uploadMedia(
           publicId: result.public_id,
           format: result.format,
           bytes: result.bytes,
+
+          width:
+            typeof result.width === "number"
+              ? result.width
+              : undefined,
+
+          height:
+            typeof result.height === "number"
+              ? result.height
+              : undefined,
         });
       } catch {
         reject(new Error("Invalid upload response."));

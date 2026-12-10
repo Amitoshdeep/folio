@@ -9,12 +9,20 @@ import {
 } from "lucide-react";
 
 import { uploadMedia, mediaRules } from "@/lib/upload";
-import type { MediaKind } from "@/types/media";
+import type {
+  MediaKind,
+  MediaUploadResult,
+} from "@/types/media";
 
 type MediaUploadProps = {
   kind: MediaKind;
-  onUpload: (url: string) => void;
-  onUploadingChange?: (uploading: boolean) => void;
+  onUpload?: (url: string) => void;
+  onUploadComplete?: (
+    result: MediaUploadResult
+  ) => void;
+  onUploadingChange?: (
+    uploading: boolean
+  ) => void;
   disabled?: boolean;
   compact?: boolean;
   label?: string;
@@ -23,6 +31,7 @@ type MediaUploadProps = {
 export default function MediaUpload({
   kind,
   onUpload,
+  onUploadComplete,
   onUploadingChange,
   disabled = false,
   compact = false,
@@ -51,7 +60,9 @@ export default function MediaUpload({
         setProgress
       );
 
-      onUpload(result.url);
+      onUpload?.(result.url);
+      onUploadComplete?.(result);
+
       setSuccess(true);
     } catch (error) {
       setError(

@@ -8,11 +8,13 @@ import { getCloudinary } from "../src/lib/cloudinary";
 import Blog from "../src/models/Blog";
 import Profile from "../src/models/Profile";
 import Project from "../src/models/Project";
+import Gallery from "../src/models/Gallery";
 
 const PREFIXES = [
   "folio/avatar/",
   "folio/resume/",
   "folio/blog/",
+  "folio/gallery/",
 ];
 
 const GRACE_PERIOD_DAYS = 7;
@@ -45,28 +47,30 @@ function formatBytes(bytes: number): string {
 }
 
 async function getDatabaseReferences(): Promise<string> {
-  const [profiles, blogs, projects] = await Promise.all([
-    Profile.find().lean(),
-    Blog.find().lean(),
-    Project.find().lean(),
-  ]);
+  const [profiles, blogs, projects, gallery] =
+    await Promise.all([
+      Profile.find().lean(),
+      Blog.find().lean(),
+      Project.find().lean(),
+      Gallery.find().lean(),
+    ]);
 
-  // Include every field, including unpublished blog content.
   const references = JSON.stringify({
     profiles,
     blogs,
     projects,
+    gallery,
   });
 
-  // Avoid destructive cleanup against an unexpected empty database.
   if (
     DELETE_MODE &&
     profiles.length === 0 &&
     blogs.length === 0 &&
-    projects.length === 0
+    projects.length === 0 &&
+    gallery.length === 0
   ) {
     throw new Error(
-      "Database is empty. Refusing to delete assets.",
+      "Database is empty. Refusing to delete assets."
     );
   }
 

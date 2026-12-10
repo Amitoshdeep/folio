@@ -1,7 +1,8 @@
 export type MediaKind =
   | "avatar"
   | "resume"
-  | "blog";
+  | "blog"
+  | "gallery";
 
 export type UploadSignature = {
   cloudName: string;
@@ -20,4 +21,6 @@ export type MediaUploadResult = {
   publicId: string;
   format: string;
   bytes: number;
+  width?: number;
+  height?: number;
 };

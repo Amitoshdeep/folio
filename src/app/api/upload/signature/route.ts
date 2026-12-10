@@ -8,13 +8,19 @@ import { getCloudinary } from "@/lib/cloudinary";
 // export const runtime = "nodejs";
 
 const requestSchema = z.object({
-  kind: z.enum(["avatar", "resume", "blog"]),
+  kind: z.enum([
+    "avatar",
+    "resume",
+    "blog",
+    "gallery",
+  ]),
 });
 
 const allowedFormats = {
   avatar: "jpg,jpeg,png,webp",
   resume: "pdf",
   blog: "jpg,jpeg,png,webp,gif",
+  gallery: "jpg,jpeg,png,webp",
 };
 
 export async function POST(request: Request) {
