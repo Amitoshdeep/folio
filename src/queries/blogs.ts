@@ -104,3 +104,26 @@ export async function getBlogsForSitemap() {
     updatedAt: blog.updatedAt,
   }));
 }
+
+export async function getBlogsForRSS() {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("blogs");
+
+  await connectDB();
+
+  const blogs = await Blog.find({ published: true })
+    .select("_id title slug description publishedAt createdAt")
+    .sort({ publishedAt: -1, _id: -1 })
+    .limit(20)
+    .lean();
+
+  return blogs.map((blog) => ({
+    id: blog._id.toString(),
+    title: blog.title,
+    slug: blog.slug,
+    description: blog.description,
+    publishedAt: blog.publishedAt ?? blog.createdAt,
+  }));
+}

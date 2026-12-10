@@ -56,6 +56,17 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        {
+          url: "https://www.amitosh.site/feed.xml",
+          title: "Amitoshdeep Singh — RSS Feed",
+        },
+      ],
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

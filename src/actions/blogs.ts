@@ -75,6 +75,7 @@ export async function createBlog(
   if (published) {
     updateTag("blogs");
     revalidatePath("/sitemap.xml");
+    revalidatePath("/feed.xml");
   }
 
   revalidatePath("/admin/blogs");
@@ -181,6 +182,7 @@ export async function updateBlog(
   updateTag("blogs");
 
   revalidatePath("/sitemap.xml");
+  revalidatePath("/feed.xml");
   revalidatePath("/admin/blogs");
   revalidatePath("/admin");
 
@@ -219,6 +221,7 @@ export async function deleteBlog(
   updateTag("blogs");
 
   revalidatePath("/sitemap.xml");
+  revalidatePath("/feed.xml");
   revalidatePath("/admin/blogs");
   revalidatePath("/admin");
 
