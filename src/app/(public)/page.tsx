@@ -3,7 +3,9 @@ import Introduction from "@/components/portfolio/Introduction"
 import LatestBlogs from "@/components/portfolio/LatestBlogs"
 import LatestVideos from "@/components/portfolio/LatestVideos"
 import Projects from "@/components/portfolio/Projects"
-
+import LatestGallery from "@/components/portfolio/LatestGallery";
+import GalleryCarouselSkeleton from "@/components/portfolio/GalleryCarouselSkeleton";
+import { Suspense } from "react";
 
 function Page() {
   return (
@@ -19,6 +21,9 @@ function Page() {
       <Projects />
       <LatestVideos />
       <LatestBlogs />
+      <Suspense fallback={<GalleryCarouselSkeleton />}>
+        <LatestGallery />
+      </Suspense>
     </main>
   )
 }

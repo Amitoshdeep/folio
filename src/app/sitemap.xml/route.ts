@@ -12,6 +12,7 @@ export async function GET() {
     `<url><loc>${BASE_URL}</loc></url>`,
     `<url><loc>${BASE_URL}/projects</loc></url>`,
     `<url><loc>${BASE_URL}/blogs</loc></url>`,
+    `<url><loc>${BASE_URL}/gallery</loc></url>`,
 
     ...blogs.map(
       (blog) => `

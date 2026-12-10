@@ -39,6 +39,10 @@ export default async function Navbar() {
               resume
             </a>
           )}
+
+          <Link href="/gallery">
+            Gallery
+          </Link>
         </div>
       </nav>
     </header>
