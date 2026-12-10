@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import GalleryCard from "./GalleryCard";
+import GalleryLightbox from "./GalleryLightbox";
 
 import type {
   GalleryImage,
@@ -41,6 +42,9 @@ export default function GalleryGrid({
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [activeIndex, setActiveIndex] =
+    useState<number | null>(null);
 
   const sentinelRef = useRef<HTMLDivElement>(null);
   const loadingRef = useRef(false);
@@ -104,7 +108,8 @@ export default function GalleryGrid({
     if (
       !sentinel ||
       !pagination.hasNextPage ||
-      error
+      error ||
+      activeIndex !== null
     ) {
       return;
     }
@@ -128,6 +133,7 @@ export default function GalleryGrid({
     loadMore,
     pagination.hasNextPage,
     error,
+    activeIndex,
   ]);
 
   if (images.length === 0) {
@@ -157,10 +163,11 @@ export default function GalleryGrid({
     <div>
       {/* Masonry gallery */}
       <div className="columns-1 gap-4 sm:columns-2">
-        {images.map((image) => (
+        {images.map((image, index) => (
           <GalleryCard
             key={image.id}
             image={image}
+            onOpen={() => setActiveIndex(index)}
           />
         ))}
       </div>
@@ -223,6 +230,16 @@ export default function GalleryGrid({
 
           <div className="h-px flex-1 bg-border" />
         </div>
+      )}
+
+      {/* Lightbox */}
+      {activeIndex !== null && (
+        <GalleryLightbox
+          images={images}
+          activeIndex={activeIndex}
+          onIndexChange={setActiveIndex}
+          onClose={() => setActiveIndex(null)}
+        />
       )}
     </div>
   );

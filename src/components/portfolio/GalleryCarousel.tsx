@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,7 +11,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+import GalleryLightbox from "./GalleryLightbox";
+
 import { getOptimizedImageUrl } from "@/lib/image-utils";
+
 import type { GalleryImage } from "@/types/gallery";
 
 type GalleryCarouselProps = {
@@ -27,6 +31,9 @@ export default function GalleryCarousel({
 
   const [canScrollRight, setCanScrollRight] =
     useState(false);
+
+  const [activeIndex, setActiveIndex] =
+    useState<number | null>(null);
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -83,9 +90,10 @@ export default function GalleryCarousel({
 
     if (!firstItem) return;
 
-    const gap = parseFloat(
-      getComputedStyle(container).columnGap
-    ) || 0;
+    const gap =
+      parseFloat(
+        getComputedStyle(container).columnGap
+      ) || 0;
 
     const distance =
       firstItem.getBoundingClientRect().width + gap;
@@ -126,7 +134,6 @@ export default function GalleryCarousel({
         </h2>
 
         <div className="flex items-center gap-3">
-          {/* Navigation controls */}
           <div className="hidden items-center gap-1 sm:flex">
             <button
               type="button"
@@ -174,19 +181,23 @@ export default function GalleryCarousel({
           scrollbar-none
           [&::-webkit-scrollbar]:hidden"
       >
-        {images.map((image) => (
-          <Link
+        {images.map((image, index) => (
+          <button
             key={image.id}
-            href="/gallery"
+            type="button"
+            onClick={() => setActiveIndex(index)}
             aria-label={
               image.caption
-                ? `View gallery: ${image.caption}`
-                : "View photograph in gallery"
+                ? `View photograph: ${image.caption}`
+                : "View photograph"
             }
             className="group relative aspect-square
               w-37.5 shrink-0 snap-start
-              overflow-hidden rounded-lg
-              bg-neutral-100 sm:w-42"
+              cursor-zoom-in overflow-hidden rounded-lg
+              bg-neutral-100 sm:w-42
+              focus-visible:ring-2
+              focus-visible:ring-inset
+              focus-visible:ring-foreground"
           >
             <Image
               src={getOptimizedImageUrl(
@@ -205,9 +216,19 @@ export default function GalleryCarousel({
                 duration-300
                 motion-safe:group-hover:scale-105"
             />
-          </Link>
+          </button>
         ))}
       </div>
+
+      {/* Lightbox */}
+      {activeIndex !== null && (
+        <GalleryLightbox
+          images={images}
+          activeIndex={activeIndex}
+          onIndexChange={setActiveIndex}
+          onClose={() => setActiveIndex(null)}
+        />
+      )}
     </section>
   );
 }
