@@ -83,7 +83,7 @@ export default function GalleryImageView({
           loading={isLightbox ? "eager" : "lazy"}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={`motion-safe:transition-opacity
+          className={`select-none motion-safe:transition-opacity
             motion-safe:duration-300 ${
               loaded ? "opacity-100" : "opacity-0"
             } ${
