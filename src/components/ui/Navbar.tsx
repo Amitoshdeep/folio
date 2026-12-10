@@ -28,6 +28,10 @@ export default async function Navbar() {
             blogs
           </Link>
 
+          <Link href="/gallery" className={linkClass}>
+            gallery
+          </Link>
+          
           {profile?.resume && (
             <a
               href={profile.resume}
@@ -38,10 +42,6 @@ export default async function Navbar() {
               resume
             </a>
           )}
-
-          <Link href="/gallery" className={linkClass}>
-            gallery
-          </Link>
         </div>
       </nav>
     </header>
