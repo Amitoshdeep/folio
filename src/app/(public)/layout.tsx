@@ -7,14 +7,18 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-3xl w-full px-6 py-10 flex flex-col gap-12 min-h-screen">
-      <Navbar />
+    <div className="flex min-h-screen w-full flex-col gap-12 py-10">
+      <div className="mx-auto w-full max-w-3xl px-6">
+        <Navbar />
+      </div>
 
-      <main className="flex flex-col gap-12 flex-1 max-sm:wrap-anywhere">
+      <main className="flex min-w-0 flex-1 flex-col">
         {children}
       </main>
 
-      <Footer />
+      <div className="mx-auto w-full max-w-3xl px-6">
+        <Footer />
+      </div>
     </div>
   );
 }
