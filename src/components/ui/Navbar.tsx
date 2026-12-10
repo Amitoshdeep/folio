@@ -19,7 +19,7 @@ export default async function Navbar() {
           <span className="sm:hidden">AS.</span>
         </Link>
 
-        <div className="flex items-center gap-3 text-xs text-muted sm:gap-5 sm:text-sm">
+        <div className="flex items-center gap-3 text-sm text-muted sm:gap-5">
           <Link href="/projects" className={linkClass}>
             projects
           </Link>
