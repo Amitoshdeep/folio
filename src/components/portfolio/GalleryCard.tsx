@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Heart } from "lucide-react";
+
+import GalleryLikeButton from "./GalleryLikeButton";
 
 import { getOptimizedImageUrl } from "@/lib/image-utils";
 
@@ -63,16 +64,10 @@ export default function GalleryCard({
           <span />
         )}
 
-        <span
-          className="flex shrink-0 items-center
-            gap-1.5 text-xs text-muted"
-        >
-          <Heart size={13} strokeWidth={1.5} />
-
-          <span className="tabular-nums">
-            {image.likes}
-          </span>
-        </span>
+        <GalleryLikeButton
+          id={image.id}
+          initialLikes={image.likes}
+        />
       </figcaption>
     </figure>
   );

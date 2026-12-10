@@ -52,3 +52,15 @@ export type GalleryPagination = {
   hasNextPage: boolean;
   hasPreviousPage: boolean;
 };
+
+export type GalleryLikeResponse = {
+  success: boolean;
+  likes?: number;
+  message?: string;
+};
+
+export type GalleryLikeState = {
+  liked: boolean;
+  likes: number;
+  pending: boolean;
+};

@@ -13,8 +13,9 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Heart,
 } from "lucide-react";
+
+import GalleryLikeButton from "./GalleryLikeButton";
 
 import { getOptimizedImageUrl } from "@/lib/image-utils";
 
@@ -282,7 +283,7 @@ export default function GalleryLightbox({
             />
           </button>
         </div>
-
+              
         {/* Footer */}
         <footer
           className="flex shrink-0 flex-col
@@ -297,16 +298,12 @@ export default function GalleryLightbox({
             </p>
           )}
 
-          <span
-            className="flex items-center gap-2
-              text-xs text-white/50"
-          >
-            <Heart size={16} strokeWidth={1.5} />
-
-            <span className="tabular-nums">
-              {image.likes}
-            </span>
-          </span>
+          <GalleryLikeButton
+            key={image.id}
+            id={image.id}
+            initialLikes={image.likes}
+            variant="lightbox"
+          />
         </footer>
       </div>
     </dialog>
