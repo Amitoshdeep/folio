@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import Image from "next/image";
 import Link from "next/link";
 
 import {
@@ -12,10 +11,8 @@ import {
 } from "lucide-react";
 
 import GalleryLightbox from "./GalleryLightbox";
-
-import { getOptimizedImageUrl } from "@/lib/image-utils";
-
 import type { GalleryImage } from "@/types/gallery";
+import GalleryImageView from "@/components/ui/GalleryImageView";
 
 type GalleryCarouselProps = {
   images: GalleryImage[];
@@ -199,22 +196,17 @@ export default function GalleryCarousel({
               focus-visible:ring-inset
               focus-visible:ring-foreground"
           >
-            <Image
-              src={getOptimizedImageUrl(
-                image.imageUrl,
-                400
-              )}
+            <GalleryImageView
+              key={image.imageUrl}
+              src={image.imageUrl}
               alt={
                 image.caption ||
                 "Personal gallery photograph"
               }
-              fill
-              unoptimized
-              loading="lazy"
-              sizes="(max-width: 640px) 150px, 168px"
-              className="object-cover transition-transform
-                duration-300
-                motion-safe:group-hover:scale-105"
+              width={image.width}
+              height={image.height}
+              qualityWidth={400}
+              variant="square"
             />
           </button>
         ))}

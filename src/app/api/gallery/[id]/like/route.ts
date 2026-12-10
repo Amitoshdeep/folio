@@ -42,6 +42,33 @@ export async function POST(
 
     const liked: boolean = body.liked;
 
+    const fetchSite = request.headers.get("sec-fetch-site");
+
+    if (fetchSite === "cross-site") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Cross-site requests are not allowed.",
+        },
+        { status: 403 }
+      );
+    }
+
+    const contentType = request.headers.get("content-type");
+
+    if (
+      contentType?.split(";")[0].trim().toLowerCase() !==
+      "application/json"
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unsupported content type.",
+        },
+        { status: 415 }
+      );
+    }
+
     await connectDB();
 
     const image = await Gallery.findOneAndUpdate(

@@ -1,10 +1,7 @@
 "use client";
 
-import Image from "next/image";
-
 import GalleryLikeButton from "./GalleryLikeButton";
-
-import { getOptimizedImageUrl } from "@/lib/image-utils";
+import GalleryImageView from "@/components/ui/GalleryImageView";
 
 import type { GalleryImage } from "@/types/gallery";
 
@@ -28,27 +25,21 @@ export default function GalleryCard({
             : "View photograph"
         }
         className="block w-full cursor-zoom-in
-          overflow-hidden rounded-lg bg-neutral-100
+          overflow-hidden rounded-lg
           focus-visible:outline-2
           focus-visible:outline-offset-2
           focus-visible:outline-foreground"
       >
-        <Image
-          src={getOptimizedImageUrl(
-            image.imageUrl,
-            800
-          )}
+        <GalleryImageView
+          key={image.imageUrl}
+          src={image.imageUrl}
           alt={
             image.caption ||
             "Personal gallery photograph"
           }
           width={image.width}
           height={image.height}
-          unoptimized
-          loading="lazy"
-          className="h-auto w-full
-            transition-opacity duration-300
-            group-hover:opacity-95"
+          qualityWidth={800}
         />
       </button>
 

@@ -7,7 +7,6 @@ import {
 
 import type { TouchEvent } from "react";
 
-import Image from "next/image";
 
 import {
   X,
@@ -17,9 +16,8 @@ import {
 
 import GalleryLikeButton from "./GalleryLikeButton";
 
-import { getOptimizedImageUrl } from "@/lib/image-utils";
-
 import type { GalleryImage } from "@/types/gallery";
+import GalleryImageView from "@/components/ui/GalleryImageView";
 
 type GalleryLightboxProps = {
   images: GalleryImage[];
@@ -240,30 +238,24 @@ export default function GalleryLightbox({
           <div
             className="flex h-full min-w-0 flex-1
               touch-pan-y items-center justify-center"
+              onDoubleClick={onClose}
             onClick={(event) => {
               if (event.target === event.currentTarget) {
                 onClose();
               }
             }}
           >
-            <Image
-              key={image.id}
-              src={getOptimizedImageUrl(
-                image.imageUrl,
-                1800
-              )}
+            <GalleryImageView
+              key={image.imageUrl}
+              src={image.imageUrl}
               alt={
                 image.caption ||
                 "Personal gallery photograph"
               }
               width={image.width}
               height={image.height}
-              unoptimized
-              loading="eager"
-              draggable={false}
-              className="max-h-full max-w-full
-                h-auto w-auto select-none
-                rounded-sm object-contain"
+              qualityWidth={1800}
+              variant="lightbox"
             />
           </div>
 
