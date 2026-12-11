@@ -1,3 +1,7 @@
+export function isGifImage(src: string | null | undefined): boolean {
+  return /\.gif$/i.test((src ?? "").split(/[?#]/, 1)[0]);
+}
+
 export function getOptimizedImageUrl(
   imageUrl: string,
   width = 800

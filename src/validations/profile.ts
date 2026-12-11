@@ -71,7 +71,7 @@ export const profileSchema = z.object({
         !value ||
         (
           isLocalPath(value) &&
-          /\.(png|jpg|jpeg|webp|avif)$/i.test(value)
+          /\.(png|jpg|jpeg|webp|avif|gif)$/i.test(value)
         ) ||
         isCloudinaryImage(value),
       "Enter a valid avatar path or Cloudinary image URL."
@@ -125,7 +125,7 @@ function isCloudinaryImage(value: string) {
       url.pathname.startsWith(
         `/${cloudName}/image/upload/`
       ) &&
-      /\.(jpg|jpeg|png|webp)$/i.test(url.pathname)
+      /\.(jpg|jpeg|png|webp|gif)$/i.test(url.pathname)
     );
   } catch {
     return false;

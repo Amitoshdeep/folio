@@ -17,7 +17,7 @@ const requestSchema = z.object({
 });
 
 const allowedFormats = {
-  avatar: "jpg,jpeg,png,webp",
+  avatar: "jpg,jpeg,png,webp,gif",
   resume: "pdf",
   blog: "jpg,jpeg,png,webp,gif",
   gallery: "jpg,jpeg,png,webp",
