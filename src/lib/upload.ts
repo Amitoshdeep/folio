@@ -7,13 +7,14 @@ import type {
 export const mediaRules = {
   avatar: {
     maxSize: 2 * 1024 * 1024,
-    accept: "image/jpeg,image/png,image/webp",
+    accept: "image/jpeg,image/png,image/webp,image/gif",
     types: [
       "image/jpeg",
       "image/png",
       "image/webp",
+      "image/gif",
     ],
-    description: "JPG, PNG, WebP · Max 2 MB",
+    description: "JPG, PNG, WebP, GIF · Max 2 MB",
   },
 
   resume: {

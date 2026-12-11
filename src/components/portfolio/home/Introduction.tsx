@@ -1,4 +1,5 @@
 import { getGithubStats } from "@/lib/github";
+import { isGifImage } from "@/lib/image-utils";
 import { resolveSocialPlatform, socialIcons } from "@/lib/social-icons";
 import { getYoutubeStats } from "@/lib/youtube";
 import { getProfile } from "@/queries/profiles";
@@ -17,6 +18,7 @@ async function Introduction() {
     <section className="flex flex-col gap-7">
       <Image
         src={profile.avatar || "/avatar-v2.webp"}
+        unoptimized={isGifImage(profile.avatar)}
         alt="Profile avatar"
         width={256}
         height={256}

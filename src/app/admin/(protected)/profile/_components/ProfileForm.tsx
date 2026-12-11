@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { updateProfile } from "@/actions/profile";
+import { isGifImage } from "@/lib/image-utils";
 
 import type {
   ProfileFields,
@@ -319,6 +320,7 @@ export default function ProfileForm({
             >
               <Image
                 src={avatar || "/avatar-v2.webp"}
+                unoptimized={isGifImage(avatar)}
                 alt="Profile picture"
                 width={88}
                 height={88}
