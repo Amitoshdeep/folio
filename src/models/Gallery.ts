@@ -44,6 +44,8 @@ const GallerySchema = new Schema(
       min: 0,
     },
 
+    likedBy: { type: [String], select: false },
+
     published: {
       type: Boolean,
       default: false,

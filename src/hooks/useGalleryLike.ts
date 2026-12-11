@@ -10,7 +10,24 @@ import type {
   GalleryLikeState,
 } from "@/types/gallery";
 
-const STORAGE_KEY = "folio:gallery:likes";
+type LikeCollection = "gallery" | "blogs";
+
+const storageKeys = {
+  // The original gallery key contains likes with no server-side browser ID.
+  gallery: "folio:gallery:likes:v2",
+  blogs: "folio:blog:likes",
+};
+const VISITOR_KEY = "folio:visitor";
+const LEGACY_BLOG_VISITOR_KEY = "folio:blog:visitor";
+
+function getVisitorId() {
+  const existing = localStorage.getItem(VISITOR_KEY);
+  if (existing) return existing;
+
+  const visitorId = localStorage.getItem(LEGACY_BLOG_VISITOR_KEY) ?? crypto.randomUUID();
+  localStorage.setItem(VISITOR_KEY, visitorId);
+  return visitorId;
+}
 
 const states = new Map<string, GalleryLikeState>();
 
@@ -22,13 +39,13 @@ function notify() {
   listeners.forEach((listener) => listener());
 }
 
-function readLikedIds(): Set<string> {
+function readLikedIds(collection: LikeCollection): Set<string> {
   if (typeof window === "undefined") {
     return new Set();
   }
 
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKeys[collection]);
 
     if (!raw) return new Set();
 
@@ -48,9 +65,9 @@ function readLikedIds(): Set<string> {
   }
 }
 
-function saveLikedId(id: string, liked: boolean) {
+function saveLikedId(collection: LikeCollection, id: string, liked: boolean) {
   try {
-    const ids = readLikedIds();
+    const ids = readLikedIds(collection);
 
     if (liked) {
       ids.add(id);
@@ -59,7 +76,7 @@ function saveLikedId(id: string, liked: boolean) {
     }
 
     localStorage.setItem(
-      STORAGE_KEY,
+      storageKeys[collection],
       JSON.stringify([...ids])
     );
   } catch {
@@ -76,30 +93,23 @@ function subscribe(listener: () => void) {
 }
 
 function handleStorage(event: StorageEvent) {
-  if (
-    event.key !== STORAGE_KEY &&
-    event.key !== null
-  ) {
-    return;
-  }
+  for (const collection of ["gallery", "blogs"] as const) {
+    if (event.key !== storageKeys[collection] && event.key !== null) continue;
 
-  const likedIds = readLikedIds();
+    const likedIds = readLikedIds(collection);
 
-  for (const [id, state] of states) {
-    if (pendingIds.has(id)) continue;
+    for (const [key, state] of states) {
+      if (!key.startsWith(`${collection}:`) || pendingIds.has(key)) continue;
 
-    const liked = likedIds.has(id);
+      const liked = likedIds.has(key.slice(collection.length + 1));
+      if (liked === state.liked) continue;
 
-    if (liked === state.liked) continue;
-
-    states.set(id, {
-      liked,
-      likes: Math.max(
-        0,
-        state.likes + (liked ? 1 : -1)
-      ),
-      pending: false,
-    });
+      states.set(key, {
+        liked,
+        likes: Math.max(0, state.likes + (liked ? 1 : -1)),
+        pending: false,
+      });
+    }
   }
 
   notify();
@@ -109,25 +119,27 @@ if (typeof window !== "undefined") {
   window.addEventListener("storage", handleStorage);
 }
 
-export function useGalleryLike(
+export function useLike(
   id: string,
-  initialLikes: number
+  initialLikes: number,
+  collection: LikeCollection
 ) {
+  const key = `${collection}:${id}`;
   const getSnapshot = useCallback(() => {
-    const existing = states.get(id);
+    const existing = states.get(key);
 
     if (existing) return existing;
 
     const state: GalleryLikeState = {
-      liked: readLikedIds().has(id),
+      liked: readLikedIds(collection).has(id),
       likes: initialLikes,
       pending: false,
     };
 
-    states.set(id, state);
+    states.set(key, state);
 
     return state;
-  }, [id, initialLikes]);
+  }, [collection, id, initialLikes, key]);
 
   const serverSnapshot = useCallback(
     () => initialLikes,
@@ -149,16 +161,16 @@ export function useGalleryLike(
     JSON.parse(serializedState);
 
   async function toggleLike() {
-    if (pendingIds.has(id)) return;
+    if (pendingIds.has(key)) return;
 
     const previous = getSnapshot();
 
     const nextLiked = !previous.liked;
 
-    pendingIds.add(id);
+    pendingIds.add(key);
 
     // Optimistic update.
-    states.set(id, {
+    states.set(key, {
       liked: nextLiked,
       likes: Math.max(
         0,
@@ -169,9 +181,10 @@ export function useGalleryLike(
 
     notify();
 
-    try {
+    async function saveLike() {
+      const visitorId = getVisitorId();
       const response = await fetch(
-        `/api/gallery/${id}/like`,
+        `/api/${collection}/${id}/like`,
         {
           method: "POST",
           headers: {
@@ -179,6 +192,7 @@ export function useGalleryLike(
           },
           body: JSON.stringify({
             liked: nextLiked,
+            visitorId,
           }),
         }
       );
@@ -197,23 +211,28 @@ export function useGalleryLike(
       }
 
       // Reconcile with the actual database count.
-      states.set(id, {
+      states.set(key, {
         liked: nextLiked,
         likes: result.likes,
         pending: false,
       });
 
-      saveLikedId(id, nextLiked);
+      saveLikedId(collection, id, nextLiked);
+    }
+
+    try {
+      // Keep the browser ID and persisted reactions consistent across tabs.
+      await navigator.locks.request(VISITOR_KEY, saveLike);
     } catch (error) {
       // Roll back the optimistic update.
-      states.set(id, {
+      states.set(key, {
         ...previous,
         pending: false,
       });
 
-      console.error("Gallery like failed:", error);
+      console.error(`${collection} like failed:`, error);
     } finally {
-      pendingIds.delete(id);
+      pendingIds.delete(key);
       notify();
     }
   }

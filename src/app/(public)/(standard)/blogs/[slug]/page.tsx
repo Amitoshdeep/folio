@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { getBlogBySlug } from "@/queries/blogs";
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
+import GalleryLikeButton from "@/components/portfolio/GalleryLikeButton";
 
 type BlogPageProps = {
   params: Promise<{
@@ -82,23 +83,26 @@ async function BlogArticle({
           {blog.description}
         </p>
 
-        <div className="font-mono text-sm text-muted/70">
-          {blog.publishedAt && (
-            <>
-              {new Date(blog.publishedAt).toLocaleDateString(
-                "en-US",
-                {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                  timeZone: "UTC",
-                }
-              )}
-              {" · "}
-            </>
-          )}
+        <div className="flex items-center justify-between gap-3 font-mono text-sm text-muted/70">
+          <span>
+            {blog.publishedAt && (
+              <>
+                {new Date(blog.publishedAt).toLocaleDateString(
+                  "en-US",
+                  {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }
+                )}
+                {" · "}
+              </>
+            )}
 
-          {blog.readingTime} min read
+            {blog.readingTime} min read
+          </span>
+          <GalleryLikeButton id={blog._id} initialLikes={blog.likes ?? 0} variant="blog" />
         </div>
       </header>
 
