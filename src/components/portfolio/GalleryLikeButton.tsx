@@ -2,12 +2,12 @@
 
 import { Heart } from "lucide-react";
 
-import { useGalleryLike } from "@/hooks/useGalleryLike";
+import { useLike } from "@/hooks/useGalleryLike";
 
 type GalleryLikeButtonProps = {
   id: string;
   initialLikes: number;
-  variant?: "default" | "lightbox";
+  variant?: "default" | "lightbox" | "blog";
 };
 
 export default function GalleryLikeButton({
@@ -20,9 +20,10 @@ export default function GalleryLikeButton({
     likes,
     pending,
     toggleLike,
-  } = useGalleryLike(id, initialLikes);
+  } = useLike(id, initialLikes, variant === "blog" ? "blogs" : "gallery");
 
   const isLightbox = variant === "lightbox";
+  const subject = variant === "blog" ? "post" : "photograph";
 
   return (
     <button
@@ -31,8 +32,8 @@ export default function GalleryLikeButton({
       aria-pressed={liked}
       aria-label={
         liked
-          ? `Unlike photograph, ${likes} likes`
-          : `Like photograph, ${likes} likes`
+          ? `Unlike ${subject}, ${likes} likes`
+          : `Like ${subject}, ${likes} likes`
       }
       onClick={() => void toggleLike()}
       className={`group/like inline-flex shrink-0

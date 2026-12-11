@@ -81,6 +81,8 @@ export async function getBlogBySlug(slug: string){
     return null;
   }
 
+  cacheTag(`blog:${blog.slug}`);
+
   return {
     ...blog,
     _id: blog._id.toString(),

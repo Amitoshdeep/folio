@@ -7,6 +7,8 @@ const BlogSchema = new Schema({
   description: { type: String, required: true, trim: true },
   content: { type: String, required: true },
   readingTime: { type: Number, required: true, min: 1},
+  likes: { type: Number, default: 0, min: 0 },
+  likedBy: { type: [String], select: false },
   published: { type: Boolean, default: false },
   publishedAt: { type: Date, default: null },
 }, { timestamps: true })
