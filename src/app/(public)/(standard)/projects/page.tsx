@@ -1,4 +1,4 @@
-import ProjectCard from "@/components/portfolio/ProjectCard";
+import ProjectCard from "@/components/portfolio/projects/ProjectCard";
 import { getAllProjects } from "@/queries/projects";
 import type { Metadata } from "next";
 

@@ -1,7 +1,7 @@
 "use client";
 
-import GalleryLikeButton from "./GalleryLikeButton";
-import GalleryImageView from "@/components/ui/GalleryImageView";
+import LikeButton from "../shared/LikeButton";
+import GalleryImageView from "@/components/portfolio/gallery/GalleryImageView";
 
 import type { GalleryImage } from "@/types/gallery";
 
@@ -55,7 +55,7 @@ export default function GalleryCard({
           <span />
         )}
 
-        <GalleryLikeButton
+        <LikeButton
           id={image.id}
           initialLikes={image.likes}
         />

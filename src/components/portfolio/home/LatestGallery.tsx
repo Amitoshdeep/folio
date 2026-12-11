@@ -1,6 +1,6 @@
 import { getLatestGalleryImages } from "@/queries/gallery";
 
-import GalleryCarousel from "./GalleryCarousel";
+import GalleryCarousel from "../gallery/GalleryCarousel";
 
 export default async function LatestGallery() {
   const images = await getLatestGalleryImages();

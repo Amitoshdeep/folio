@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { getBlogBySlug } from "@/queries/blogs";
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
-import GalleryLikeButton from "@/components/portfolio/GalleryLikeButton";
+import LikeButton from "@/components/portfolio/shared/LikeButton";
 
 type BlogPageProps = {
   params: Promise<{
@@ -102,7 +102,7 @@ async function BlogArticle({
 
             {blog.readingTime} min read
           </span>
-          <GalleryLikeButton id={blog._id} initialLikes={blog.likes ?? 0} variant="blog" />
+          <LikeButton id={blog._id} initialLikes={blog.likes ?? 0} variant="blog" />
         </div>
       </header>
 

@@ -4,17 +4,17 @@ import { Heart } from "lucide-react";
 
 import { useLike } from "@/hooks/useGalleryLike";
 
-type GalleryLikeButtonProps = {
+type LikeButtonProps = {
   id: string;
   initialLikes: number;
   variant?: "default" | "lightbox" | "blog";
 };
 
-export default function GalleryLikeButton({
+export default function LikeButton({
   id,
   initialLikes,
   variant = "default",
-}: GalleryLikeButtonProps) {
+}: LikeButtonProps) {
   const {
     liked,
     likes,
