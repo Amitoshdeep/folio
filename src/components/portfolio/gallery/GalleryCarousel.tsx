@@ -12,7 +12,7 @@ import {
 
 import GalleryLightbox from "./GalleryLightbox";
 import type { GalleryImage } from "@/types/gallery";
-import GalleryImageView from "@/components/ui/GalleryImageView";
+import GalleryImageView from "@/components/portfolio/gallery/GalleryImageView";
 
 type GalleryCarouselProps = {
   images: GalleryImage[];

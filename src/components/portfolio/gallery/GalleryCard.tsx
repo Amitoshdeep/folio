@@ -1,7 +1,7 @@
 "use client";
 
 import LikeButton from "../shared/LikeButton";
-import GalleryImageView from "@/components/ui/GalleryImageView";
+import GalleryImageView from "@/components/portfolio/gallery/GalleryImageView";
 
 import type { GalleryImage } from "@/types/gallery";
 

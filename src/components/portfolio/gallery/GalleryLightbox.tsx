@@ -17,7 +17,7 @@ import {
 import LikeButton from "../shared/LikeButton";
 
 import type { GalleryImage } from "@/types/gallery";
-import GalleryImageView from "@/components/ui/GalleryImageView";
+import GalleryImageView from "@/components/portfolio/gallery/GalleryImageView";
 
 type GalleryLightboxProps = {
   images: GalleryImage[];
