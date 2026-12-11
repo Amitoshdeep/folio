@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 
 import { getGalleryImages } from "@/queries/gallery";
 
-import GalleryGrid from "@/components/portfolio/GalleryGrid";
-import GallerySkeleton from "@/components/portfolio/GallerySkeleton";
+import GalleryGrid from "@/components/portfolio/gallery/GalleryGrid";
+import GallerySkeleton from "@/components/portfolio/gallery/GallerySkeleton";
 
 export const metadata: Metadata = {
   title: "Gallery",

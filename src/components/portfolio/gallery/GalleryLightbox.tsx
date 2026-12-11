@@ -14,7 +14,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import GalleryLikeButton from "./GalleryLikeButton";
+import LikeButton from "../shared/LikeButton";
 
 import type { GalleryImage } from "@/types/gallery";
 import GalleryImageView from "@/components/ui/GalleryImageView";
@@ -290,7 +290,7 @@ export default function GalleryLightbox({
             </p>
           )}
 
-          <GalleryLikeButton
+          <LikeButton
             key={image.id}
             id={image.id}
             initialLikes={image.likes}

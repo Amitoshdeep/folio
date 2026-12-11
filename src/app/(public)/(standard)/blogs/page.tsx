@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { getAllBlogs } from "@/queries/blogs";
-import BlogCard from "@/components/portfolio/BlogCard";
-import Pagination from "@/components/portfolio/Pagination";
+import BlogCard from "@/components/portfolio/blogs/BlogCard";
+import Pagination from "@/components/portfolio/shared/Pagination";
 
 export const metadata: Metadata = {
   title: "Blogs",

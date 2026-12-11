@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getLatestBlogs } from "@/queries/blogs";
-import BlogCard from "./BlogCard";
+import BlogCard from "../blogs/BlogCard";
 
 export default async function LatestBlogs() {
   const blogs = await getLatestBlogs();

@@ -1,10 +1,10 @@
-import Contributions from "@/components/portfolio/Contributions"
-import Introduction from "@/components/portfolio/Introduction"
-import LatestBlogs from "@/components/portfolio/LatestBlogs"
-import LatestVideos from "@/components/portfolio/LatestVideos"
-import Projects from "@/components/portfolio/Projects"
-import LatestGallery from "@/components/portfolio/LatestGallery";
-import GalleryCarouselSkeleton from "@/components/portfolio/GalleryCarouselSkeleton";
+import Contributions from "@/components/portfolio/home/Contributions"
+import Introduction from "@/components/portfolio/home/Introduction"
+import LatestBlogs from "@/components/portfolio/home/LatestBlogs"
+import LatestVideos from "@/components/portfolio/home/LatestVideos"
+import Projects from "@/components/portfolio/home/Projects"
+import LatestGallery from "@/components/portfolio/home/LatestGallery";
+import GalleryCarouselSkeleton from "@/components/portfolio/gallery/GalleryCarouselSkeleton";
 import { Suspense } from "react";
 
 function Page() {
